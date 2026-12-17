@@ -2,22 +2,23 @@ package com.t29.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.t29.common.BusinessException;
+import com.t29.common.OperationLog;
 import com.t29.dto.Requests.*;
 import com.t29.entity.User;
 import com.t29.mapper.UserMapper;
 import com.t29.security.*;
 import com.t29.vo.UserVO;
+import java.time.Clock;
 import java.time.LocalDateTime;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-@Slf4j
 public class AuthService {
+  private final Clock clock;
   private final UserMapper users;
   private final BCryptPasswordEncoder encoder;
   private final JwtService jwt;
@@ -38,9 +39,9 @@ public class AuthService {
     u.setRole("STUDENT");
     u.setEnabled(1);
     u.setTokenVersion(0);
-    u.setCreatedAt(LocalDateTime.now());
+    u.setCreatedAt(LocalDateTime.now(clock).withNano(0));
     users.insert(u);
-    log.info("学生注册成功 userId={}", u.getId());
+    OperationLog.committed("学生注册成功 userId={}", u.getId());
     return UserVO.of(u);
   }
 
@@ -65,6 +66,6 @@ public class AuthService {
     u.setPasswordHash(encoder.encode(r.newPassword()));
     u.setTokenVersion(u.getTokenVersion() + 1);
     users.updateById(u);
-    log.info("修改密码并撤销旧凭证 userId={}", u.getId());
+    OperationLog.committed("修改密码并撤销旧凭证 userId={}", u.getId());
   }
 }

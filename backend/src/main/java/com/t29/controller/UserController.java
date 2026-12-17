@@ -24,7 +24,7 @@ public class UserController {
   @GetMapping
   @Operation(summary = "用户多条件分页")
   public Result<PageVO<UserVO>> list(
-      @RequestParam(defaultValue = "1") @Min(1) long page,
+      @RequestParam(defaultValue = "1") @Min(1) @Max(Integer.MAX_VALUE) long page,
       @RequestParam(defaultValue = "10") @Min(1) @Max(100) long size,
       @RequestParam(required = false) @Size(max = 100) String keyword) {
     return Result.ok(service.list(page, size, keyword));

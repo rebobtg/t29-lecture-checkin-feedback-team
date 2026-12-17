@@ -3,19 +3,18 @@ package com.t29.service;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.t29.common.BusinessException;
+import com.t29.common.OperationLog;
 import com.t29.dto.Requests.UserUpdate;
 import com.t29.entity.User;
 import com.t29.mapper.UserMapper;
 import com.t29.security.CurrentUser;
 import com.t29.vo.*;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-@Slf4j
 public class UserService {
   private final UserMapper users;
 
@@ -39,6 +38,6 @@ public class UserService {
     u.setEnabled(r.enabled());
     u.setTokenVersion(u.getTokenVersion() + 1);
     users.updateById(u);
-    log.info("管理员更新用户 actorId={} targetId={}", CurrentUser.id(), id);
+    OperationLog.committed("管理员更新用户 actorId={} targetId={}", CurrentUser.id(), id);
   }
 }

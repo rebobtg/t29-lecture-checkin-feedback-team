@@ -1,0 +1,65 @@
+erDiagram
+    direction LR
+    sys_user ||--o{ lecture : "主办"
+    venue ||--o{ lecture : "承办"
+    sys_user ||--o{ lecture_registration : "报名"
+    lecture ||--o{ lecture_registration : "接收"
+    lecture_registration ||--o| lecture_checkin : "签到"
+    lecture_registration ||--o| lecture_feedback : "评价"
+    lecture_feedback ||--o| feedback_reply : "获回复"
+    sys_user ||--o{ feedback_reply : "回复"
+    lecture_registration ||--o{ participation_process_record : "处理历史"
+    sys_user ||--o{ participation_process_record : "执行"
+    lecture ||--o{ business_status_log : "关联讲座"
+    lecture_registration |o--o{ business_status_log : "可选报名"
+    sys_user ||--o{ business_status_log : "操作"
+    sys_user {
+        BIGINT id PK
+        VARCHAR username UK
+        VARCHAR role
+    }
+    venue {
+        BIGINT id PK
+        VARCHAR name UK
+        INT capacity
+    }
+    lecture {
+        BIGINT id PK
+        BIGINT organizer_id FK
+        BIGINT venue_id FK
+        VARCHAR status
+    }
+    lecture_registration {
+        BIGINT id PK
+        BIGINT lecture_id FK
+        BIGINT student_id FK
+        VARCHAR status
+    }
+    lecture_checkin {
+        BIGINT id PK
+        BIGINT registration_id FK, UK
+        DATETIME checked_at
+    }
+    lecture_feedback {
+        BIGINT id PK
+        BIGINT registration_id FK, UK
+        INT score
+    }
+    feedback_reply {
+        BIGINT id PK
+        BIGINT feedback_id FK, UK
+        BIGINT actor_id FK
+    }
+    participation_process_record {
+        BIGINT id PK
+        BIGINT registration_id FK
+        BIGINT actor_id FK
+        VARCHAR action
+    }
+    business_status_log {
+        BIGINT id PK
+        BIGINT lecture_id FK
+        BIGINT registration_id FK
+        BIGINT actor_id FK
+        VARCHAR to_status
+    }

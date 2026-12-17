@@ -20,6 +20,15 @@ class JwtServiceTest {
   }
 
   @Test
+  void exampleSecretsAndInvalidLifetimesCannotIssueTokens() {
+    assertThrows(IllegalArgumentException.class,
+        () -> new JwtService("REPLACE_WITH_RANDOM_SECRET_AT_LEAST_32_BYTES", 120));
+    assertThrows(IllegalArgumentException.class, () -> new JwtService(" ".repeat(40), 120));
+    assertThrows(IllegalArgumentException.class, () -> new JwtService(secret(), 0));
+    assertThrows(IllegalArgumentException.class, () -> new JwtService(secret(), Long.MAX_VALUE));
+  }
+
+  @Test
   void issuedTokenContainsIdAndCredentialVersion() {
     var jwt = new JwtService(secret(), 120);
     User user = new User();

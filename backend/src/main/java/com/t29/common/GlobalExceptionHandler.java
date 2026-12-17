@@ -14,6 +14,9 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 public class GlobalExceptionHandler {
   @ExceptionHandler(BusinessException.class)
   public ResponseEntity<?> business(BusinessException e) {
+    if (e.getStatus() == 401 || e.getStatus() == 403 || e.getStatus() == 409) {
+      log.warn("请求被拒绝 status={} code={}", e.getStatus(), e.getCode());
+    }
     return ResponseEntity.status(e.getStatus()).body(Result.error(e.getCode(), e.getMessage()));
   }
 
@@ -71,7 +74,11 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler(Exception.class)
   public ResponseEntity<?> unexpected(Exception e) {
-    log.error("未处理的系统异常", e);
+    // 异常消息和嵌套异常可能携带原始请求或数据库参数，只记录类型和代码位置。
+    var location = java.util.Arrays.stream(e.getStackTrace())
+        .filter(frame -> frame.getClassName().startsWith("com.t29."))
+        .findFirst().map(StackTraceElement::toString).orElse("框架内部");
+    log.error("未处理的系统异常 type={} location={}", e.getClass().getName(), location);
     return ResponseEntity.status(500).body(Result.error(50000, "系统暂时不可用，请稍后重试"));
   }
 
