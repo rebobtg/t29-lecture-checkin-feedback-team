@@ -1,0 +1,128 @@
+/* Entry */
+.login-shell {
+  display: grid;
+  grid-template-columns: 57% 43%;
+  min-height: 100vh;
+  padding: 16px;
+  background: #fafaf8;
+}
+.login-story {
+  min-height: calc(100vh - 32px);
+  border-radius: 12px;
+  padding: 38px 42px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  overflow: hidden;
+  background: #30231b url("../assets/photos/stage-hall.webp") 58% center/cover
+    no-repeat;
+}
+.login-story:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0b0d0c66, #0e0d0a08 45%, #100b08a6);
+}
+.login-story > * {
+  position: relative;
+  z-index: 1;
+}
+.story-copy {
+  margin: auto 0;
+  padding: 45px 0 105px;
+}
+.story-copy h1 {
+  font-size: clamp(40px, 4.7vw, 70px);
+  font-weight: 500;
+  line-height: 1.35;
+  text-shadow: 0 2px 24px #0004;
+  margin-top: 0;
+  letter-spacing: -0.03em;
+}
+.story-copy h1 span {
+  color: #f3bf91;
+}
+.story-copy p {
+  font-size: 15px;
+  line-height: 2;
+  color: #eee6dc;
+  margin-top: 26px;
+}
+.story-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid #ffffff38;
+  padding-top: 23px;
+  font-size: var(--font-secondary);
+  color: #dfd5ca;
+}
+.story-caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.login-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 40px 40px 60px;
+}
+.auth-box {
+  max-width: 370px;
+  width: 100%;
+}
+.auth-box h2 {
+  font-size: 30px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+  margin-bottom: 10px;
+}
+.auth-box > .muted {
+  font-size: 14px;
+}
+.auth-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  margin: 32px 0 27px;
+  gap: 27px;
+}
+.auth-tabs button {
+  border-bottom: 2px solid transparent;
+  padding: 0 1px 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.auth-tabs button.active {
+  color: var(--ink);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+.auth-box form > .primary {
+  margin-top: 4px;
+  height: 46px;
+  justify-content: space-between;
+}
+.auth-note {
+  display: flex;
+  gap: 9px;
+  padding-top: 25px;
+  margin-top: 25px;
+  border-top: 1px solid var(--line);
+  font-size: var(--font-secondary);
+  line-height: 1.8;
+  color: var(--muted);
+}
+.auth-note svg {
+  margin-top: 3px;
+}
+.login-bottom {
+  position: absolute;
+  bottom: 18px;
+  color: #8b8e84;
+  font-size: var(--font-secondary);
+}

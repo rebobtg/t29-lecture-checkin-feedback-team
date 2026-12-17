@@ -1,0 +1,589 @@
+.collection-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+@media (max-width: 700px) {
+  .collection-actions {
+    gap: 12px;
+  }
+}
+.feature-button {
+  border-radius: 999px;
+  box-shadow: none;
+}
+.workspace-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: -10px 0 18px;
+  color: #626b59;
+  font-size: var(--font-secondary);
+  line-height: 1.8;
+}
+.workspace-summary strong {
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.workspace-summary > span {
+  margin: 0 5px;
+  color: #919782;
+}
+.feature-lecture {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+  gap: 42px;
+  align-items: center;
+  padding: 0 0 24px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.feature-copy {
+  min-width: 0;
+  padding: 0;
+}
+.feature-copy h2 {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  max-width: 100%;
+  text-wrap: balance;
+}
+.feature-copy h2 span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.feature-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 10px;
+  color: #626b59;
+  font-size: var(--font-secondary);
+}
+.feature-meta .badge {
+  background: transparent;
+  padding: 0;
+}
+.feature-schedule {
+  margin-top: 12px;
+  color: #5a6452;
+  font-size: var(--font-secondary);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.feature-schedule > span {
+  margin: 0 10px;
+  color: #88917b;
+}
+.feature-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  min-height: 42px;
+  margin-top: 14px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+  background: transparent;
+  border: 0;
+}
+.feature-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.feature-scene {
+  height: 185px;
+  background: #36271e;
+  border-radius: 16px;
+}
+.lecture-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+}
+.lecture-card {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 20px;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.cover {
+  position: relative;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  width: 100%;
+  aspect-ratio: 4/3;
+  align-self: start;
+  background: #e8e6de;
+}
+.lecture-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.lecture-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lecture-photo.architecture img {
+  object-position: 48% 54%;
+}
+.lecture-photo.notebook img {
+  object-position: 56% center;
+}
+.lecture-photo.library img {
+  object-position: center 44%;
+}
+.card-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.card-topline .badge {
+  padding: 0;
+  background: transparent;
+}
+.card-title {
+  text-align: left;
+  padding: 0;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.card-title:hover {
+  color: var(--primary);
+}
+.speaker {
+  color: #626c59;
+  font-size: var(--font-secondary);
+  line-height: 1.7;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.speaker > span {
+  display: none;
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 11px 0;
+  color: #606a56;
+  font-size: var(--font-secondary);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  color: #66705b;
+  font-size: var(--font-secondary);
+}
+.card-footer button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  color: #984329;
+  padding: 0;
+  font-size: var(--font-secondary);
+}
+.card-footer button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.list-view {
+  grid-template-columns: 1fr;
+}
+.list-view .lecture-card {
+  grid-template-columns: 52px 108px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0;
+}
+.lecture-date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  color: #737b69;
+  font-size: var(--font-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.lecture-date strong {
+  font-size: 33px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: #575f4c;
+}
+.list-view .cover {
+  align-self: center;
+}
+.list-view .card-body {
+  position: relative;
+  padding-right: 145px;
+  min-height: 112px;
+}
+.list-view .card-topline .badge {
+  position: absolute;
+  right: 0;
+  top: 2px;
+}
+.list-view .card-title {
+  font-size: 18px;
+}
+.list-view .card-meta {
+  margin-bottom: 0;
+}
+.list-view .card-footer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+.list-view .card-footer button {
+  min-height: 36px;
+}
+@media (min-width: 1600px) {
+  .feature-lecture {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 70px;
+  }
+  .feature-copy h2 {
+    font-size: 34px;
+  }
+  .feature-scene {
+    height: 230px;
+  }
+  .lecture-card {
+    grid-template-columns: 156px minmax(0, 1fr);
+  }
+}
+@media (max-width: 1050px) {
+  .feature-lecture {
+    gap: 28px;
+  }
+  .feature-copy h2 {
+    font-size: 26px;
+  }
+  .feature-scene {
+    height: 200px;
+  }
+  .lecture-grid {
+    grid-template-columns: 1fr;
+  }
+  .lecture-card {
+    grid-template-columns: 142px minmax(0, 1fr);
+  }
+  .list-view .lecture-card {
+    grid-template-columns: 42px 90px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .list-view .card-body {
+    padding-right: 120px;
+  }
+  .list-view .card-title {
+    font-size: 17px;
+  }
+}
+@media (max-width: 700px) {
+  .workspace-summary {
+    margin: 0 0 20px;
+    font-size: var(--font-secondary);
+    gap: 4px;
+  }
+  .workspace-summary > span {
+    margin: 0 2px;
+  }
+  .feature-lecture {
+    display: block;
+    padding-bottom: 20px;
+    margin-bottom: 23px;
+  }
+  .feature-copy {
+    padding: 0;
+  }
+  .feature-copy h2 {
+    font-size: 22px;
+    max-width: none;
+  }
+  .feature-scene {
+    display: none;
+  }
+  .feature-meta {
+    margin-top: 12px;
+    gap: 12px;
+    font-size: var(--font-secondary);
+  }
+  .feature-schedule {
+    margin-top: 7px;
+    font-size: var(--font-secondary);
+  }
+  .feature-button {
+    margin-top: 7px;
+    min-height: 40px;
+    font-size: var(--font-secondary);
+  }
+  .collection-actions {
+    gap: 10px;
+  }
+  .lecture-card {
+    grid-template-columns: 102px minmax(0, 1fr);
+    gap: 17px;
+    padding: 22px 0;
+  }
+  .card-title {
+    font-size: 16px;
+  }
+  .card-meta {
+    margin: 9px 0;
+    flex-direction: column;
+  }
+  .card-footer {
+    font-size: var(--font-secondary);
+    gap: 4px;
+  }
+  .card-footer button {
+    min-height: 44px;
+    font-size: var(--font-secondary);
+    gap: 4px;
+  }
+  .list-view .lecture-card {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 19px;
+    padding: 20px 0;
+  }
+  .list-view .cover {
+    display: none;
+  }
+  .list-view .card-body {
+    padding-right: 0;
+    min-height: 0;
+  }
+  .list-view .card-title {
+    font-size: 16px;
+  }
+  .list-view .card-topline .badge {
+    position: static;
+  }
+  .list-view .card-footer {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 7px;
+  }
+  .list-view .card-footer button {
+    min-height: 44px;
+  }
+  .lecture-date {
+    align-self: start;
+    padding-top: 2px;
+  }
+  .lecture-date strong {
+    font-size: 30px;
+  }
+}
+@media (max-width: 360px) {
+  .lecture-card {
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 13px;
+  }
+  .list-view .lecture-card {
+    grid-template-columns: 35px minmax(0, 1fr);
+    gap: 13px;
+  }
+  .collection-actions .text-button {
+    gap: 4px;
+  }
+}
+.task-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin: 4px 0 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.task-links button {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  padding: 0;
+  color: var(--muted);
+}
+.task-links strong {
+  font-size: 20px;
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.task-links button[aria-pressed="true"] {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 9px;
+}
+.feature-scene.lecture-photo {
+  position: relative;
+  inset: auto;
+  height: 185px;
+  background: none;
+  aspect-ratio: auto;
+}
+.feature-scene.lecture-photo img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.collection-actions .text-button {
+  min-height: 44px;
+}
+.list-view.compact .lecture-card {
+  grid-template-columns: 48px 80px minmax(0, 1fr);
+  gap: 20px;
+  padding: 16px 0;
+}
+.list-view.compact .cover {
+  width: 80px;
+}
+.list-view.compact .card-body {
+  min-height: 82px;
+  padding-right: 150px;
+}
+.list-view.compact .card-topline > span:first-child {
+  display: none;
+}
+.list-view.compact .card-title {
+  font-size: 17px;
+  margin-top: 0;
+  line-height: 1.5;
+}
+.list-view.compact .card-meta {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+.list-view.compact .speaker {
+  font-size: 14px;
+}
+.list-view.compact .lecture-date strong {
+  font-size: 28px;
+}
+.active-filter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.active-filter button {
+  min-height: 44px;
+  color: var(--primary);
+}
+@media (max-width: 1050px) {
+  .list-view.compact .lecture-card {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .list-view.compact .cover {
+    display: none;
+  }
+  .list-view.compact .card-body {
+    padding-right: 130px;
+  }
+}
+@media (max-width: 700px) {
+  .task-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 20px;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+  }
+  .task-links button {
+    justify-content: space-between;
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .task-links strong {
+    font-size: 18px;
+  }
+  .workspace-summary {
+    font-size: 14px;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .feature-lecture {
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .feature-copy h2 {
+    font-size: 20px;
+  }
+  .feature-meta {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  .feature-schedule {
+    font-size: 14px;
+  }
+  .collection-actions {
+    gap: 8px;
+  }
+  .collection-actions .text-button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .card-meta,
+  .list-view .card-meta,
+  .list-view.compact .card-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 14px;
+  }
+  .list-view.compact .card-body {
+    padding-right: 0;
+    min-height: 0;
+  }
+  .list-view.compact .card-topline > span:first-child {
+    display: inline;
+  }
+  .list-view.compact .lecture-card {
+    padding: 18px 0;
+  }
+  .card-footer button {
+    min-height: 44px;
+  }
+  .card-title,
+  .list-view.compact .card-title {
+    font-size: 16px;
+  }
+}

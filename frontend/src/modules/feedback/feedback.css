@@ -1,0 +1,131 @@
+.detail-extension:empty {
+  display: none;
+}
+
+.feedback-module,
+.feedback-form,
+.feedback-form label {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.feedback-heading,
+.feedback-actions,
+.feedback-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.feedback-heading {
+  justify-content: space-between;
+}
+
+.feedback-heading h1,
+.feedback-surface h2,
+.feedback-list h3,
+.feedback-list p {
+  margin: 0 0 0.45rem;
+}
+
+.feedback-surface {
+  padding: clamp(0.9rem, 3vw, 1.5rem);
+  border: 1px solid var(--line, #d6cabd);
+  border-radius: 0.6rem;
+  background: var(--surface, #fffdf8);
+  margin-block: 0.5rem;
+}
+
+.feedback-form {
+  max-width: 44rem;
+}
+
+.feedback-form textarea {
+  resize: vertical;
+}
+
+.feedback-module :is(select, input, textarea) {
+  max-width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line, #d6cabd);
+  border-radius: 0.3rem;
+  background: var(--surface, #fffdf8);
+  color: inherit;
+  font: inherit;
+}
+
+.feedback-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.feedback-list > li,
+.feedback-detail {
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--line, #d6cabd);
+}
+
+.feedback-detail {
+  margin-top: 0.75rem;
+}
+
+.feedback-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.feedback-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.25rem, 1fr));
+  gap: 0.75rem;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.feedback-metrics > div {
+  padding: 0.65rem;
+  border-bottom: 1px solid var(--line, #d6cabd);
+}
+
+.feedback-metrics dd {
+  margin: 0.4rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.feedback-distribution > div {
+  display: grid;
+  grid-template-columns: 3rem minmax(4rem, 12rem) auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.feedback-module meter {
+  width: 100%;
+}
+
+.feedback-table {
+  overflow-x: auto;
+}
+
+.feedback-table table {
+  width: 100%;
+  min-width: 29rem;
+  border-collapse: collapse;
+}
+
+.feedback-table :is(td, th) {
+  padding: 0.65rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line, #d6cabd);
+}
+
+.feedback-table small {
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.feedback-error {
+  color: #a12e20;
+}

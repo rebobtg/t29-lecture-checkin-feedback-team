@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.t29.mapper.FeedbackMapper">
+    <sql id="columns">
+        f.id, r.lecture_id, l.title AS lecture_title, l.start_at AS lecture_start_time,
+        r.student_id, f.score AS rating, f.content, f.created_at,
+        (p.id IS NOT NULL) AS replied, LEFT(p.content, 80) AS reply_summary, u.display_name AS student_name
+    </sql>
+    <sql id="joins">
+        FROM lecture_feedback f
+        JOIN lecture_registration r ON r.id=f.registration_id
+        JOIN lecture l ON l.id=r.lecture_id
+        JOIN sys_user u ON u.id=r.student_id
+        LEFT JOIN feedback_reply p ON p.feedback_id=f.id
+    </sql>
+    <select id="page" resultType="com.t29.feedback.vo.FeedbackVO">
+        SELECT <include refid="columns"/> <include refid="joins"/>
+        <where>
+            <if test="student != null">AND r.student_id=#{student}</if>
+            <if test="lecture != null">AND r.lecture_id=#{lecture}</if>
+            <if test="title != null and title != ''">AND l.title LIKE CONCAT('%',#{title},'%')</if>
+            <if test="rating != null">AND f.score=#{rating}</if>
+            <if test="replied != null">AND (p.id IS NOT NULL)=#{replied}</if>
+        </where>
+        ORDER BY f.created_at DESC, f.id DESC
+    </select>
+    <select id="detail" resultType="com.t29.feedback.vo.FeedbackDetailVO">
+        SELECT <include refid="columns"/>,
+               l.status AS lecture_status, v.name AS venue_name,
+               p.content AS reply_content, p.created_at AS reply_time, a.display_name AS replier_name,
+               (SELECT ROUND(AVG(f2.score),1) FROM lecture_feedback f2
+                  JOIN lecture_registration r2 ON r2.id=f2.registration_id
+                  WHERE r2.lecture_id=r.lecture_id) AS avg_rating_of_lecture
+        <include refid="joins"/> JOIN venue v ON v.id=l.venue_id LEFT JOIN sys_user a ON a.id=p.actor_id
+        WHERE f.id=#{id}
+    </select>
+    <select id="pending" resultType="com.t29.feedback.vo.PendingLectureVO">
+        SELECT l.id AS lecture_id, r.id AS registration_id, l.title AS lecture_title,
+               l.start_at AS lecture_start_time, c.checked_at AS checkin_time, v.name AS venue_name,
+               '已完成签到，可提交反馈' AS hint
+        FROM lecture_registration r
+        JOIN lecture l ON l.id=r.lecture_id
+        JOIN lecture_checkin c ON c.registration_id=r.id
+        JOIN venue v ON v.id=l.venue_id
+        LEFT JOIN lecture_feedback f ON f.registration_id=r.id
+        WHERE r.student_id=#{student} AND r.status IN ('ATTENDED','CHECKED_IN')
+          AND l.status='FEEDBACK_OPEN' AND l.feedback_deadline &gt; #{now} AND f.id IS NULL
+        ORDER BY l.feedback_deadline, l.id
+    </select>
+    <select id="manageable" resultType="com.t29.feedback.vo.ManageableLectureVO">
+        SELECT l.id AS lecture_id,l.title,l.status,l.start_at AS start_time,v.name AS venue_name,
+               COUNT(f.id) AS feedback_count
+        FROM lecture l JOIN venue v ON v.id=l.venue_id
+        LEFT JOIN lecture_registration r ON r.lecture_id=l.id
+        LEFT JOIN lecture_feedback f ON f.registration_id=r.id
+        <if test="owner != null">WHERE l.organizer_id=#{owner}</if>
+        GROUP BY l.id,v.name ORDER BY l.start_at DESC,l.id DESC
+    </select>
+</mapper>

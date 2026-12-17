@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.t29.mapper.StatisticsMapper">
+    <!-- 整场取消无应到；截止后取消或缺席者仍计入分母。 -->
+    <sql id="eligible">(r.eligible_at_cutoff=1 OR r.status != 'CANCELLED')</sql>
+    <!-- 三张明细表均有唯一外键，每条报名最多产生一行。 -->
+    <sql id="facts">
+        FROM lecture l
+        LEFT JOIN lecture_registration r
+          ON r.lecture_id=l.id AND l.status != 'CANCELLED' AND <include refid="eligible"/>
+        LEFT JOIN lecture_checkin c ON c.registration_id=r.id
+        LEFT JOIN lecture_feedback f ON f.registration_id=r.id
+    </sql>
+    <sql id="counts">
+        SELECT l.id AS lecture_id, COUNT(r.id) AS registration_base,
+               COUNT(c.id) AS checkin_count, COUNT(f.id) AS feedback_count,
+               COUNT(CASE WHEN r.status='NO_SHOW' THEN 1 END) AS absent_count,
+               COALESCE(SUM(f.score),0) AS rating_sum, COUNT(p.id) AS replied_count
+        <include refid="facts"/>
+        LEFT JOIN feedback_reply p ON p.feedback_id=f.id
+    </sql>
+    <select id="aggregate" resultType="com.t29.feedback.vo.row.LectureAggRow">
+        <include refid="counts"/> WHERE l.id=#{lecture} GROUP BY l.id
+    </select>
+    <select id="batch" resultType="com.t29.feedback.vo.row.LectureAggRow">
+        <include refid="counts"/> WHERE l.id IN
+        <foreach item="id" collection="ids" open="(" separator="," close=")">#{id}</foreach>
+        GROUP BY l.id
+    </select>
+    <select id="ratings" resultType="com.t29.feedback.vo.row.RatingCountRow">
+        SELECT f.score AS rating, COUNT(*) AS cnt
+        FROM lecture_feedback f JOIN lecture_registration r ON r.id=f.registration_id
+        WHERE r.lecture_id=#{lecture} GROUP BY f.score
+    </select>
+    <select id="overview" resultType="com.t29.feedback.vo.row.OverviewRow">
+        SELECT (SELECT COUNT(*) FROM lecture) AS lecture_total,
+               (SELECT COUNT(*) FROM lecture WHERE status IN ('REG_OPEN','CHECKIN_OPEN','IN_PROGRESS'))
+                    AS ongoing_lecture_count,
+               COUNT(r.id) AS registration_total, COUNT(c.id) AS checkin_total,
+               COUNT(f.id) AS feedback_total, COALESCE(SUM(f.score),0) AS rating_sum
+        <include refid="facts"/>
+    </select>
+    <select id="mine" resultType="com.t29.feedback.vo.MyLectureStatVO">
+        SELECT l.id AS lecture_id,l.title,l.status,l.start_at AS start_time,v.name AS venue_name
+        FROM lecture l JOIN venue v ON v.id=l.venue_id
+        WHERE l.organizer_id=#{owner}
+        <if test="status != null and status != ''">AND l.status=#{status}</if>
+        ORDER BY l.start_at DESC,l.id DESC
+    </select>
+    <select id="trend" resultType="com.t29.feedback.vo.row.TrendRow">
+        SELECT d AS stat_date, SUM(lectures) AS lecture_count,
+               SUM(registrations) AS registration_count, SUM(checkins) AS checkin_count
+        FROM (
+            SELECT DATE(l.start_at) AS d,COUNT(*) AS lectures,0 AS registrations,0 AS checkins
+              FROM lecture l WHERE l.start_at &gt;= #{start} AND l.start_at &lt; #{end}
+              AND l.status IN ('IN_PROGRESS','FEEDBACK_OPEN','CLOSED') GROUP BY DATE(l.start_at)
+            UNION ALL
+            SELECT DATE(r.created_at),0,COUNT(*),0 FROM lecture_registration r
+              JOIN lecture l ON l.id=r.lecture_id
+              WHERE r.created_at &gt;= #{start} AND r.created_at &lt; #{end}
+                AND l.status != 'CANCELLED' AND <include refid="eligible"/> GROUP BY DATE(r.created_at)
+            UNION ALL
+            SELECT DATE(c.checked_at),0,0,COUNT(*) FROM lecture_checkin c
+              JOIN lecture_registration r ON r.id=c.registration_id
+              JOIN lecture l ON l.id=r.lecture_id
+              WHERE c.checked_at &gt;= #{start} AND c.checked_at &lt; #{end}
+                AND l.status != 'CANCELLED' AND <include refid="eligible"/> GROUP BY DATE(c.checked_at)
+        ) events GROUP BY d ORDER BY d
+    </select>
+</mapper>
