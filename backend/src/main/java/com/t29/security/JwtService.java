@@ -16,8 +16,11 @@ public class JwtService {
 
   public JwtService(
       @Value("${app.jwt-secret}") String secret, @Value("${app.token-minutes}") long minutes) {
-    if (secret.getBytes(StandardCharsets.UTF_8).length < 32)
-      throw new IllegalArgumentException("JWT_SECRET 至少需要32字节");
+    if (secret.isBlank() || secret.strip().startsWith("REPLACE_")
+        || secret.getBytes(StandardCharsets.UTF_8).length < 32)
+      throw new IllegalArgumentException("请设置独立的 JWT_SECRET，长度至少为 32 字节");
+    if (minutes <= 0 || minutes > (Long.MAX_VALUE - System.currentTimeMillis()) / 60000L)
+      throw new IllegalArgumentException("TOKEN_MINUTES 必须是有效的正整数分钟数");
     key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     this.minutes = minutes;
   }

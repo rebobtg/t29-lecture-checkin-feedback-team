@@ -44,9 +44,9 @@ public class WebConfig implements WebMvcConfigurer {
     return new OpenAPI()
         .info(
             new Info()
-                .title("讲座工作台 · 黄静雯模块")
-                .version("0.1.0")
-                .description("认证、权限、场地、讲座与状态日志。报名签到和反馈由组员接入。"))
+                .title("知会 · T29 讲座签到与反馈平台")
+                .version("0.7.0")
+                .description("登录后使用 Bearer 令牌。学生报名、签到与反馈，主办方管理讲座和名单，管理员维护用户、场地与统计。"))
         .components(
             new Components()
                 .addSecuritySchemes(

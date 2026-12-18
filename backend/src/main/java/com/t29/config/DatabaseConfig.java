@@ -6,7 +6,7 @@ import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerIntercept
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/** Database plugins must not depend on the MVC interceptor that uses a Mapper. */
+/** 分页插件独立于使用 Mapper 的登录拦截器，避免循环依赖。 */
 @Configuration
 public class DatabaseConfig {
   @Bean

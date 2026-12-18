@@ -29,7 +29,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 /** Runs against a separately initialized MySQL 8 test database. No in-memory substitute. */
 @SpringBootTest
-@AutoConfigureMockMvc
+@AutoConfigureMockMvc(print = org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrint.NONE)
 @EnabledIfEnvironmentVariable(named = "T29_INTEGRATION_TEST", matches = "true")
 class MySqlIntegrationTest {
   @Autowired LectureService lectures;
@@ -129,6 +129,27 @@ class MySqlIntegrationTest {
             .andReturn();
     return "Bearer "
         + json.readTree(r.getResponse().getContentAsString()).path("data").path("token").asText();
+  }
+
+  @Test
+  void subsecondLectureScheduleCannotCollapseWhenSavedToMysql() {
+    var t = LocalDateTime.of(2035, 1, 2, 10, 0);
+    var input = new LectureInput("时间精度测试", "模拟讲座", "模拟讲者", "人文艺术", 10L, 20,
+        t, t, t.plusNanos(1), t.plusHours(1), t.plusDays(1), null, "auto");
+    var error = assertThrows(BusinessException.class, () -> lectures.create(input));
+    assertEquals(400, error.getStatus());
+  }
+
+  @Test
+  @org.springframework.transaction.annotation.Transactional
+  void fractionalCapacityCannotBeSilentlyRoundedDown() throws Exception {
+    mvc.perform(post("/api/venues").header("Authorization", token("admin_demo"))
+            .contentType("application/json").content("""
+                {"name":"小数容量测试","location":"模拟校区","capacity":12.9,"enabled":1}
+                """))
+        .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value(40000));
+    assertEquals(0, jdbc.queryForObject(
+        "SELECT COUNT(*) FROM venue WHERE name='小数容量测试'", Integer.class));
   }
 
   @Test

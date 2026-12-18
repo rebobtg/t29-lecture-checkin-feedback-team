@@ -24,14 +24,13 @@ public class LectureController {
   @GetMapping
   @Operation(summary = "讲座关联VO条件分页")
   public Result<PageVO<LectureVO>> list(
-      @RequestParam(defaultValue = "1") @Min(1) long page,
+      @RequestParam(defaultValue = "1") @Min(1) @Max(Integer.MAX_VALUE) long page,
       @RequestParam(defaultValue = "9") @Min(1) @Max(100) long size,
       @RequestParam(required = false) @Size(max = 100) String keyword,
       @RequestParam(required = false)
-          @Pattern(
-              regexp = "DRAFT|REG_OPEN|CHECKIN_OPEN|IN_PROGRESS|FEEDBACK_OPEN|CLOSED|CANCELLED")
+          @Pattern(regexp = Requests.LECTURE_STATUSES)
           String status,
-      @RequestParam(required = false) String category,
+      @RequestParam(required = false) @Pattern(regexp = Requests.CATEGORIES) String category,
       @RequestParam(required = false)
           @org.springframework.format.annotation.DateTimeFormat(
               iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE)

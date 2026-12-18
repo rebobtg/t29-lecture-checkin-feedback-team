@@ -2,6 +2,7 @@ package com.t29.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.t29.common.BusinessException;
+import com.t29.common.OperationLog;
 import com.t29.dto.Requests.*;
 import com.t29.entity.*;
 import com.t29.integration.ParticipationGateway;
@@ -11,13 +12,11 @@ import com.t29.vo.*;
 import java.time.LocalDateTime;
 import java.util.*;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-@Slf4j
 public class LectureService {
   private final java.time.Clock clock;
   private final LectureMapper lectures;
@@ -77,8 +76,9 @@ public class LectureService {
     l.setOrganizerId(CurrentUser.id());
     l.setStatus("DRAFT");
     l.setVersion(0);
-    l.setCreatedAt(LocalDateTime.now(clock));
+    l.setCreatedAt(LocalDateTime.now(clock).withNano(0));
     lectures.insert(l);
+    OperationLog.committed("创建草稿 lectureId={} actorId={}", l.getId(), CurrentUser.id());
     logs.append(l.getId(), null, "LECTURE", null, "DRAFT", "创建讲座草稿");
     return lectures.detail(l.getId());
   }
@@ -93,6 +93,7 @@ public class LectureService {
       throw new BusinessException(409, "数据已更新，请刷新后重试");
     validate(r);
     fill(l, r);
+    OperationLog.committed("更新草稿 lectureId={} actorId={}", id, CurrentUser.id());
     l.setVersion(l.getVersion() + 1);
     lectures.updateById(l);
     return lectures.detail(id);
@@ -105,7 +106,7 @@ public class LectureService {
     owner(l);
     if (!r.version().equals(l.getVersion())) throw new BusinessException(409, "状态已更新，请刷新后重试");
     String from = l.getStatus(), to = LecturePolicy.next(from, r.action());
-    LocalDateTime now = LocalDateTime.now(clock);
+    LocalDateTime now = LocalDateTime.now(clock).withNano(0);
     switch (r.action()) {
       case "PUBLISH" -> {
         Venue v = venues.lock(l.getVenueId());
@@ -137,8 +138,17 @@ public class LectureService {
     l.setVersion(l.getVersion() + 1);
     lectures.updateById(l);
     logs.append(id, null, "LECTURE", from, to, r.remark());
-    log.info("讲座状态变更 lectureId={} actorId={} from={} to={}", id, CurrentUser.id(), from, to);
+    OperationLog.committed("讲座状态变更 lectureId={} actorId={} from={} to={}", id, CurrentUser.id(), from, to);
     return lectures.detail(id);
+  }
+
+  /** 学生写入前按统一顺序锁定讲座，沿用详情页的可见范围。 */
+  @Transactional(propagation = org.springframework.transaction.annotation.Propagation.MANDATORY)
+  public Lecture lockVisible(long id) {
+    Lecture l = lectures.lock(id);
+    if (l == null) throw new BusinessException(404, "讲座不可见");
+    readable(l);
+    return l;
   }
 
   /** 供报名模块调用；必须在外层事务中调用并遵守统一锁顺序。 */
@@ -179,12 +189,18 @@ public class LectureService {
     Venue v = venues.selectById(r.venueId());
     if (v == null || v.getEnabled() != 1) throw new BusinessException(400, "请选择可用场地");
     if (r.capacity() > v.getCapacity()) throw new BusinessException(400, "报名上限不能超过场地容量");
+    // DATETIME 按整秒存储，避免两个不同的时间点入库后合并为同一秒。
+    for (var time : List.of(r.registrationDeadline(), r.checkinOpenAt(), r.startAt(),
+        r.endAt(), r.feedbackDeadline())) {
+      if (time.getNano() != 0 || time.getYear() < 1000 || time.getYear() > 9999)
+        throw new BusinessException(400, "讲座时间精确到秒，年份范围为 1000 至 9999");
+    }
     if (r.registrationDeadline().isAfter(r.checkinOpenAt())
         || !r.checkinOpenAt().isBefore(r.startAt())
         || !r.startAt().isBefore(r.endAt())
         || !r.endAt().isBefore(r.feedbackDeadline()))
       throw new BusinessException(400, "时间须满足 报名截止≤签到开始＜授课开始＜授课结束＜反馈截止");
-    if (!r.registrationDeadline().isAfter(LocalDateTime.now(clock)))
+    if (!r.registrationDeadline().isAfter(LocalDateTime.now(clock).withNano(0)))
       throw new BusinessException(400, "报名截止必须晚于当前时间");
   }
 
