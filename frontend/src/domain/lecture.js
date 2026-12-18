@@ -24,7 +24,7 @@ export function normalizeQuery(raw = {}) {
       ? text("category")
       : "",
     page: Number.isSafeInteger(page) && page > 0 && page <= 100000 ? page : 1,
-    size: 12,
+    size: 6,
     onDate:
       /^\d{4}-\d{2}-\d{2}$/.test(onDate) && !Number.isNaN(Date.parse(onDate))
         ? onDate

@@ -5,14 +5,14 @@ const { user, roles, changePassword, password, busy } = useWorkspace();
 </script>
 
 <template>
-  <div class="page-heading">
+  <header class="page-heading neo-heading">
     <div>
       <h1>账号设置</h1>
-      <p>保护你的账号，让每一次操作有据可循。</p>
+      <p>查看账号资料与修改登录密码。</p>
     </div>
-  </div>
+  </header>
   <div class="profile-grid">
-    <section class="panel">
+    <section class="panel" aria-label="账号资料">
       <div class="profile-card">
         <div class="avatar large">{{ user.displayName.slice(-2) }}</div>
         <h2>{{ user.displayName }}</h2>
@@ -27,8 +27,8 @@ const { user, roles, changePassword, password, busy } = useWorkspace();
         <dd>正常</dd>
       </dl>
     </section>
-    <section class="panel">
-      <h2>修改登录密码</h2>
+    <section class="panel" aria-labelledby="password-heading">
+      <h2 id="password-heading">修改登录密码</h2>
       <p class="muted">修改成功后，所有旧登录凭证失效，需要重新登录。</p>
       <form @submit.prevent="changePassword">
         <label

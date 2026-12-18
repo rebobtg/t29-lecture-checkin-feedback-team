@@ -23,57 +23,59 @@ const { data, loading, error, reload } = useParticipationQuery(
 
 <template>
   <BaseModal title="报名详情" large @close="$emit('close')">
-    <p v-if="loading" role="status">正在查询报名详情…</p>
-    <div v-else-if="error" role="alert">
-      <p class="error">{{ error }}</p>
-      <AppButton variant="secondary" @click="reload">重新加载</AppButton>
+    <div class="modal-body">
+      <p v-if="loading" role="status">正在查询报名详情…</p>
+      <div v-else-if="error" role="alert">
+        <p class="error">{{ error }}</p>
+        <AppButton variant="secondary" @click="reload">重新加载</AppButton>
+      </div>
+      <template v-else-if="data">
+        <h3>{{ data.record.lectureTitle }}</h3>
+        <dl class="detail-facts">
+          <div>
+            <dt>参与状态</dt>
+            <dd>{{ participationStates[data.record.status] }}</dd>
+          </div>
+          <div>
+            <dt>讲座状态</dt>
+            <dd>{{ statusNames[data.record.lectureStatus] }}</dd>
+          </div>
+          <div>
+            <dt>报名时间</dt>
+            <dd>{{ datetime(data.record.createdAt) }}</dd>
+          </div>
+          <div>
+            <dt>签到时间</dt>
+            <dd>{{ datetime(data.record.checkedAt) }}</dd>
+          </div>
+          <div>
+            <dt>活动场地</dt>
+            <dd>{{ data.record.venueName }}</dd>
+          </div>
+          <div>
+            <dt>开讲时间</dt>
+            <dd>{{ datetime(data.record.startAt) }}</dd>
+          </div>
+        </dl>
+        <h3>参与处理记录</h3>
+        <ol v-if="data.history.length" class="history">
+          <li v-for="entry in data.history" :key="entry.id">
+            <strong>{{ recordActions[entry.action] || entry.action }}</strong>
+            <span
+              >{{ datetime(entry.createdAt) }} ·
+              {{ entry.actorName || "用户 #" + entry.actorId }}</span
+            >
+            <p v-if="entry.remark">{{ entry.remark }}</p>
+          </li>
+        </ol>
+        <p v-else>暂无处理记录。</p>
+        <RouterLink
+          v-if="data.record.lectureStatus !== 'CANCELLED'"
+          :to="{ name: 'lecture', params: { id: data.record.lectureId } }"
+          >查看讲座详情</RouterLink
+        >
+      </template>
     </div>
-    <template v-else-if="data">
-      <h3>{{ data.record.lectureTitle }}</h3>
-      <dl class="detail-facts">
-        <div>
-          <dt>参与状态</dt>
-          <dd>{{ participationStates[data.record.status] }}</dd>
-        </div>
-        <div>
-          <dt>讲座状态</dt>
-          <dd>{{ statusNames[data.record.lectureStatus] }}</dd>
-        </div>
-        <div>
-          <dt>报名时间</dt>
-          <dd>{{ datetime(data.record.createdAt) }}</dd>
-        </div>
-        <div>
-          <dt>签到时间</dt>
-          <dd>{{ datetime(data.record.checkedAt) }}</dd>
-        </div>
-        <div>
-          <dt>活动场地</dt>
-          <dd>{{ data.record.venueName }}</dd>
-        </div>
-        <div>
-          <dt>开讲时间</dt>
-          <dd>{{ datetime(data.record.startAt) }}</dd>
-        </div>
-      </dl>
-      <h3>参与处理记录</h3>
-      <ol v-if="data.history.length" class="history">
-        <li v-for="entry in data.history" :key="entry.id">
-          <strong>{{ recordActions[entry.action] || entry.action }}</strong>
-          <span
-            >{{ datetime(entry.createdAt) }} ·
-            {{ entry.actorName || "用户 #" + entry.actorId }}</span
-          >
-          <p v-if="entry.remark">{{ entry.remark }}</p>
-        </li>
-      </ol>
-      <p v-else>暂无处理记录。</p>
-      <RouterLink
-        v-if="data.record.lectureStatus !== 'CANCELLED'"
-        :to="{ name: 'lecture', params: { id: data.record.lectureId } }"
-        >查看讲座详情</RouterLink
-      >
-    </template>
   </BaseModal>
 </template>
 

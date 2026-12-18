@@ -54,8 +54,17 @@ const counters = {
 </script>
 
 <template>
-  <header class="page-heading"><h1>我的活动</h1></header>
-  <section class="panel activity-summary" aria-label="本人活动概览">
+  <header class="page-heading neo-heading">
+    <div>
+      <h1>我的活动</h1>
+      <p>查看讲座报名、签到与到场记录。</p>
+    </div>
+  </header>
+  <section
+    class="panel activity-summary"
+    aria-labelledby="activity-summary-heading"
+  >
+    <h2 id="activity-summary-heading">活动概览</h2>
     <p v-if="overviewLoading" role="status">正在加载活动概览…</p>
     <div v-else-if="overviewError" role="alert">
       <p class="error">{{ overviewError }}</p>
@@ -70,7 +79,7 @@ const counters = {
           <dd>{{ overview[key] }}</dd>
         </div>
       </dl>
-      <p v-if="overview.next">
+      <p v-if="overview.next" class="activity-next">
         下一场活动 ·
         <RouterLink
           :to="{ name: 'lecture', params: { id: overview.next.lectureId } }"
@@ -78,10 +87,14 @@ const counters = {
         >
         · {{ datetime(overview.next.startAt) }}
       </p>
-      <p v-else>暂无即将开始的活动。</p>
+      <p v-else class="activity-next">暂无即将开始的活动。</p>
     </template>
   </section>
-  <section class="panel" aria-label="本人报名列表">
+  <section
+    class="panel activity-records"
+    aria-labelledby="activity-records-heading"
+  >
+    <h2 id="activity-records-heading">报名记录</h2>
     <div class="filter-bar">
       <label
         >参与状态
@@ -124,7 +137,9 @@ const counters = {
           <tbody>
             <tr v-for="row in list.records" :key="row.id">
               <td>
-                <span v-if="row.lectureStatus === 'CANCELLED'">{{ row.lectureTitle }}（讲座已取消）</span>
+                <span v-if="row.lectureStatus === 'CANCELLED'"
+                  >{{ row.lectureTitle }}（讲座已取消）</span
+                >
                 <RouterLink
                   v-else
                   :to="{ name: 'lecture', params: { id: row.lectureId } }"
@@ -132,7 +147,11 @@ const counters = {
                 >
               </td>
               <td>{{ datetime(row.startAt) }}</td>
-              <td>{{ participationStates[row.status] }}</td>
+              <td>
+                <span class="activity-state" :data-state="row.status">
+                  {{ participationStates[row.status] }}
+                </span>
+              </td>
               <td>
                 <button
                   type="button"
@@ -157,32 +176,8 @@ const counters = {
   </section>
   <RegistrationDetail
     v-if="detailId"
+    class="registration-dialog"
     :registration-id="detailId"
     @close="detailId = null"
   />
 </template>
-
-<style scoped>
-.activity-summary {
-  margin-block-end: 20px;
-}
-.totals {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
-  gap: 1rem;
-  margin: 0;
-}
-.totals dt {
-  color: var(--muted);
-}
-.totals dd {
-  margin: 0.35rem 0 0;
-  font-size: 1.6rem;
-  font-variant-numeric: tabular-nums;
-}
-.filter-bar label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-</style>

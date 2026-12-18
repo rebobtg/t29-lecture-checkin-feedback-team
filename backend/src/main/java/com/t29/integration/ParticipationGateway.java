@@ -1,8 +1,9 @@
 package com.t29.integration;
 
-/** 唐宇杰实现本接口后替换默认保护实现。必须加入调用方事务，先锁讲座再锁报名。 */
+import java.time.LocalDateTime;
+/** 讲座开讲或取消时，在调用方事务内处理报名，始终先锁讲座。 */
 public interface ParticipationGateway {
-  void onStart(long lectureId);
+  void onStart(long lectureId, LocalDateTime now);
 
-  void onCancel(long lectureId);
+  void onCancel(long lectureId, LocalDateTime now);
 }

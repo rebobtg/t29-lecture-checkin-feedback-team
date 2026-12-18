@@ -1,0 +1,771 @@
+/* 首页、讲座公告板与所有角色的工作区使用同一套色彩、字体和边框。 */
+:root {
+  --neo-paper: #f5f5f0;
+  --neo-white: #fffdf7;
+  --neo-ink: #0a0a0a;
+  --neo-yellow: #ffe135;
+  --neo-pink: #ff1493;
+  --neo-blue: #00bfff;
+  --neo-lime: #c3f559;
+  --neo-orange: #ff8938;
+  --neo-purple: #a57bff;
+  --neo-purple-tint: #e9dfff;
+  --neo-orange-tint: #ffe2c6;
+  --neo-cn: "Source Han Sans SC", "Noto Sans SC Variable", "Microsoft YaHei",
+    sans-serif;
+  --neo-body: "Inter Variable", var(--neo-cn);
+  --neo-pink-tint: #ffdbeb;
+  --neo-blue-tint: #d7f4ff;
+  --neo-line-width: 2px;
+  --neo-line: var(--neo-line-width) solid #000;
+  --neo-shadow: 5px 5px 0 #000;
+  --neo-title: "Plus Jakarta Sans Variable", var(--neo-cn);
+  --neo-mono: "JetBrains Mono Variable", var(--neo-cn);
+  --ink: var(--neo-ink);
+  --muted: #46433e;
+  background: var(--neo-paper);
+  color: var(--neo-ink);
+  font-family: var(--neo-body);
+}
+
+:is(.neo-home, .neo-board, .neo-workspace)
+  :is(button, a, input, select, textarea):focus-visible {
+  outline: 3px dashed #000;
+  outline-offset: 3px;
+}
+
+:is(.neo-home, .neo-board, .neo-workspace) ::selection {
+  background: var(--neo-yellow);
+  color: var(--neo-ink);
+}
+
+.neo-home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.neo-frame {
+  width: min(1200px, calc(100% - 80px));
+  margin-inline: auto;
+}
+
+.neo-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  border-bottom: var(--neo-line);
+  background: var(--neo-paper);
+}
+
+.neo-masthead-inner,
+.neo-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.neo-masthead-inner {
+  justify-content: space-between;
+  min-height: 73px;
+  padding-block: 10px;
+}
+
+.neo-wordmark strong {
+  font: 800 33px/1 var(--neo-title);
+  letter-spacing: -0.06em;
+}
+
+.neo-mark,
+.neo-step-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: var(--neo-line);
+  background: var(--neo-yellow);
+  box-shadow: 3px 3px 0 #000;
+}
+
+.neo-brand-detail {
+  padding-left: 13px;
+  border-left: var(--neo-line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.neo-home-main {
+  flex: 1;
+  padding-block: 38px 42px;
+}
+
+.neo-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.83fr) minmax(300px, 1fr);
+  gap: 25px;
+  align-items: stretch;
+}
+
+.neo-poster,
+.neo-auth {
+  border: 3px solid #000;
+  box-shadow: 8px 8px 0 #000;
+}
+
+.neo-poster {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: 450px;
+  padding: clamp(24px, 3.4vw, 54px);
+  padding-right: clamp(10px, 1.2vw, 25px);
+  overflow: hidden;
+  background: var(--neo-pink-tint);
+}
+
+.neo-poster-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.neo-poster h1 {
+  font: 800 clamp(47px, 4.85vw, 73px) / 1.08 var(--neo-title);
+  letter-spacing: -0.075em;
+  white-space: nowrap;
+}
+
+.neo-poster-copy p {
+  max-width: 18em;
+  margin-top: 20px;
+  font-size: clamp(14px, 1.25vw, 17px);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.neo-poster-art {
+  width: 100%;
+  overflow: visible;
+}
+
+.neo-auth {
+  min-height: 450px;
+  padding: 26px clamp(20px, 2.65vw, 38px);
+  color: var(--neo-ink);
+  background: var(--neo-white);
+  scroll-margin-top: 90px;
+}
+
+.neo-auth .auth-box {
+  max-width: none;
+}
+
+.neo-auth .auth-box h2 {
+  color: inherit;
+  font: 800 clamp(26px, 2.7vw, 38px) / 1.24 var(--neo-title);
+  margin-bottom: 15px;
+}
+
+.neo-auth .auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 0 0 21px;
+  border: 0;
+}
+
+.neo-home .neo-key,
+.neo-auth .auth-tabs button,
+.neo-auth .auth-box form > .primary,
+.neo-board
+  :is(.heading-actions .primary, .feature-button, .filter-bar .secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 7px 12px;
+  border: var(--neo-line);
+  border-radius: 0;
+  color: var(--neo-ink);
+  background: var(--neo-yellow);
+  box-shadow: 3px 3px 0 #000;
+  font-weight: 700;
+}
+
+.neo-auth .auth-tabs button {
+  background: var(--neo-white);
+}
+
+.neo-auth .auth-tabs button.active {
+  background: var(--neo-blue-tint);
+  color: var(--neo-ink);
+  border-color: #000;
+}
+
+.neo-auth label {
+  gap: 6px;
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+.neo-auth .auth-box input,
+.neo-board :is(.search-input input, .filter-bar select, .mobile-status select) {
+  min-height: 44px;
+  border: var(--neo-line);
+  border-radius: 0;
+  background: #fff;
+  color: var(--neo-ink);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.neo-auth .password-input button {
+  height: 34px;
+  width: 34px;
+  top: 5px;
+  color: var(--neo-ink);
+}
+
+.neo-auth .auth-box form > .primary {
+  margin-top: 3px;
+  justify-content: space-between;
+}
+
+.neo-auth .auth-box form > .primary:hover:not(:disabled),
+.neo-board .filter-bar .secondary:hover:not(:disabled),
+.neo-board .feature-button:hover {
+  background: var(--neo-lime);
+  border-color: #000;
+  color: var(--neo-ink);
+}
+
+.neo-auth .auth-note {
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 13px;
+  border-top: var(--neo-line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.neo-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.neo-flow li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 14px;
+  border: var(--neo-line);
+  background: var(--neo-white);
+  box-shadow: 4px 4px 0 #000;
+}
+
+.neo-flow .neo-step-icon {
+  flex: none;
+}
+
+.neo-flow li:nth-child(2) .neo-step-icon {
+  background: var(--neo-blue);
+}
+.neo-flow li:nth-child(3) .neo-step-icon {
+  background: var(--neo-lime);
+}
+.neo-flow strong {
+  font-size: 15px;
+}
+.neo-flow p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.neo-home-footer,
+:is(.neo-board, .neo-workspace) .workspace-footer {
+  border: var(--neo-line);
+  background: #000;
+  color: #fff;
+}
+
+.neo-home-footer .neo-frame {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 64px;
+  font-size: 13px;
+}
+
+.neo-home-footer strong {
+  color: var(--neo-yellow);
+}
+
+:is(.neo-board, .neo-workspace) .topbar {
+  background: var(--neo-paper);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+:is(.neo-board, .neo-workspace) .neo-heading {
+  align-items: center;
+  gap: 16px;
+  min-height: 122px;
+  margin: 0 0 22px;
+  padding: 19px 25px;
+  border: 3px solid #000;
+  border-radius: 0;
+  background: var(--neo-pink-tint);
+  box-shadow: var(--neo-shadow);
+}
+
+:is(.neo-board, .neo-workspace) .neo-heading h1 {
+  margin: 0;
+  color: var(--neo-ink);
+  font: 800 clamp(28px, 4vw, 56px) / 1.17 var(--neo-title);
+  letter-spacing: -0.056em;
+}
+
+:is(.neo-board, .neo-workspace) .neo-heading p {
+  margin-top: 7px;
+  color: var(--neo-ink);
+  font-size: 14px;
+}
+
+.neo-board .today-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: var(--neo-line);
+  border-radius: 0;
+  background: var(--neo-white);
+  color: var(--neo-ink);
+  box-shadow: 3px 3px 0 #000;
+  font: 700 12px/1.45 var(--neo-mono);
+  white-space: nowrap;
+}
+
+.neo-board .feature-lecture {
+  --feature-frame-width: 3px;
+  position: relative;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  min-height: 0;
+  margin: 0 0 27px;
+  padding: 0;
+  border: var(--feature-frame-width) solid #000;
+  border-radius: 0;
+  background: var(--neo-yellow);
+  color: var(--neo-ink);
+  box-shadow: var(--neo-shadow);
+}
+
+.neo-board .feature-lecture::after,
+.neo-board .feature-scene::after {
+  content: none;
+}
+
+.neo-board .feature-copy {
+  gap: 9px;
+  padding: clamp(19px, 2.7vw, 34px);
+}
+
+.neo-board .feature-copy h2 {
+  font: 800 clamp(22px, 2.65vw, 38px) / 1.24 var(--neo-title);
+  overflow-wrap: anywhere;
+}
+
+.neo-board :is(.feature-speaker, .feature-schedule, .feature-meta) {
+  color: var(--neo-ink);
+}
+
+.neo-board .feature-schedule > svg {
+  color: var(--neo-ink);
+}
+
+.neo-board .neo-feature-label {
+  padding: 4px 9px;
+  border: var(--neo-line);
+  background: var(--neo-pink);
+  color: var(--neo-ink);
+  font-size: 12px;
+}
+
+.neo-board .feature-button {
+  background: var(--neo-white);
+}
+
+.neo-board .feature-scene.lecture-photo,
+.neo-board .lecture-card .cover,
+.neo-workspace .detail-cover .lecture-photo {
+  border: 0;
+  border-radius: 0;
+  background: var(--neo-blue-tint);
+}
+
+.neo-board .feature-scene.lecture-photo {
+  inset: auto;
+  min-height: 0;
+  margin: var(--feature-frame-width);
+}
+
+.neo-board .lecture-card .cover {
+  margin: var(--neo-line-width);
+}
+
+.neo-board .collection {
+  border: var(--neo-line);
+  border-radius: 0;
+  padding: clamp(15px, 2.2vw, 26px);
+  background: var(--neo-white);
+  box-shadow: var(--neo-shadow);
+}
+
+.neo-board .collection .section-head {
+  gap: 10px;
+  padding-bottom: 11px;
+  border-bottom: var(--neo-line);
+}
+
+.neo-board .collection .section-head h2 {
+  color: var(--neo-ink);
+  font: 800 clamp(21px, 2.1vw, 29px) / 1.2 var(--neo-title);
+}
+
+.neo-board .collection .section-head small {
+  font-family: var(--neo-mono);
+}
+
+.neo-board .filter-tabs {
+  flex-wrap: wrap;
+  gap: 6px;
+  border: 0;
+}
+
+.neo-board
+  :is(
+    .filter-tabs button,
+    .view-switch button,
+    .pagination button,
+    .task-links button
+  ) {
+  border: var(--neo-line);
+  border-radius: 0;
+  background: #fff;
+  color: var(--neo-ink);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.neo-board .filter-tabs button {
+  padding: 5px 9px;
+  line-height: 1.45;
+}
+
+.neo-board
+  :is(
+    .filter-tabs button.active,
+    .view-switch button.active,
+    .task-links button[aria-pressed="true"]
+  ) {
+  background: var(--neo-blue-tint);
+  border-color: #000;
+  color: var(--neo-ink);
+}
+
+.neo-board .view-switch {
+  gap: 5px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.neo-board .task-links button strong {
+  color: var(--neo-ink);
+}
+.neo-board .task-links button:nth-child(2) {
+  background: var(--neo-pink-tint);
+}
+.neo-board .task-links button:nth-child(3) {
+  background: #fff5bb;
+}
+.neo-board .task-links button:nth-child(4) {
+  background: #eaf8ba;
+}
+
+.neo-board .lecture-grid {
+  display: grid;
+  gap: 17px;
+}
+
+.neo-board .lecture-grid:not(.list-view) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.neo-board .lecture-grid:not(.list-view) .lecture-card,
+.neo-board .list-view .lecture-card {
+  border: var(--neo-line);
+  border-radius: 0;
+  background: #fff;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.neo-board .lecture-grid:not(.list-view) .lecture-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+.neo-board .lecture-grid:not(.list-view) .cover {
+  aspect-ratio: 2.35;
+  max-height: none;
+  width: auto;
+  align-self: stretch;
+}
+
+.neo-board .lecture-card .cover::after {
+  content: none;
+}
+.neo-board .lecture-card .cover:focus-visible {
+  outline-offset: -5px;
+}
+.neo-board .lecture-grid:not(.list-view) .card-body {
+  flex: 1;
+  padding: 14px;
+}
+
+.neo-board .list-view .lecture-card {
+  padding: 12px;
+}
+.neo-board .list-view .cover {
+  width: calc(100% - 2 * var(--neo-line-width));
+  justify-self: center;
+}
+.neo-board .list-view .lecture-date,
+.neo-board .list-view .lecture-date strong {
+  color: var(--neo-ink);
+  font-family: var(--neo-mono);
+}
+
+.neo-board :is(.feature-meta, .card-topline) .badge {
+  padding: 3px 7px;
+  border: var(--neo-line);
+  border-radius: 0;
+  background: #f0efeb;
+  color: var(--neo-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.neo-board .badge.REG_OPEN {
+  background: var(--neo-lime);
+}
+.neo-board .badge.CHECKIN_OPEN {
+  background: var(--neo-blue-tint);
+}
+.neo-board .badge.IN_PROGRESS {
+  background: #fff3b0;
+}
+.neo-board .badge.FEEDBACK_OPEN {
+  background: #e8ddff;
+}
+.neo-board .badge.CANCELLED {
+  background: var(--neo-pink-tint);
+}
+
+.neo-board .card-topline .category {
+  color: var(--neo-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.neo-board .lecture-card .card-title {
+  color: var(--neo-ink);
+  font-weight: 800;
+}
+.neo-board .lecture-card .card-title:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.neo-board .card-meta :is(time, span) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.neo-board
+  .lecture-card
+  :is(.card-meta, .speaker, .card-footer, .card-footer button) {
+  color: var(--neo-ink);
+}
+
+.neo-board .lecture-grid:not(.list-view) .card-footer {
+  margin-top: auto;
+  padding-top: 5px;
+  border-top: var(--neo-line);
+}
+
+:is(.neo-board, .neo-workspace) .workspace-footer {
+  padding: 12px 16px;
+}
+
+@media (min-width: 701px) {
+  .neo-workspace.app-shell .sidebar {
+    top: 0;
+    height: 73px;
+    border-bottom: var(--neo-line);
+    background: var(--neo-paper);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .neo-workspace.app-shell .sidebar nav {
+    gap: clamp(8px, 1.1vw, 15px);
+  }
+  .neo-workspace.app-shell .sidebar nav button {
+    padding-inline: 7px;
+  }
+  .neo-workspace.app-shell .topbar {
+    top: 14px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .neo-frame {
+    width: calc(100% - 48px);
+  }
+  .neo-poster {
+    min-height: 435px;
+  }
+  .neo-poster h1 {
+    font-size: clamp(36px, 4.85vw, 61px);
+  }
+  .neo-board .lecture-grid:not(.list-view) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .neo-hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .neo-poster {
+    min-height: 290px;
+  }
+  .neo-auth {
+    min-height: 0;
+  }
+  .neo-home-main {
+    padding-block: 21px 26px;
+  }
+  .neo-flow {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 23px;
+  }
+  .neo-flow li {
+    padding: 10px 12px;
+  }
+  :is(.neo-board, .neo-workspace) .neo-heading {
+    min-height: 0;
+    padding: 13px 15px;
+  }
+}
+
+@media (max-width: 540px) {
+  .neo-frame {
+    width: calc(100% - 34px);
+  }
+  .neo-masthead-inner {
+    min-height: 62px;
+  }
+  .neo-wordmark {
+    gap: 10px;
+  }
+  .neo-wordmark strong {
+    font-size: 28px;
+  }
+  .neo-brand-detail {
+    display: none;
+  }
+  .neo-poster {
+    min-height: 252px;
+    padding: 18px 7px 18px 15px;
+  }
+  .neo-poster h1 {
+    font-size: clamp(31px, 8.7vw, 47px);
+  }
+  .neo-poster-copy p {
+    margin-top: 11px;
+  }
+  :is(.neo-board, .neo-workspace) .neo-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  :is(.neo-board, .neo-workspace) .neo-heading p {
+    font-size: 13px;
+  }
+  .neo-board .heading-actions {
+    flex-wrap: wrap;
+  }
+  .neo-board .today-label {
+    font-size: 11px;
+    padding: 5px 7px;
+  }
+  .neo-board .feature-lecture {
+    grid-template-columns: 1fr;
+  }
+  .neo-board .feature-scene.lecture-photo {
+    height: 142px;
+  }
+  .neo-board .lecture-grid:not(.list-view) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .neo-board .lecture-card {
+    transition:
+      transform 140ms ease-out,
+      box-shadow 140ms ease-out;
+  }
+  .neo-board .lecture-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #000;
+  }
+}
+
+:is(.neo-home, .neo-board)
+  :is(
+    .neo-key,
+    .auth-tabs button,
+    .primary,
+    .feature-button,
+    .filter-bar .secondary,
+    .filter-tabs button,
+    .view-switch button,
+    .pagination button,
+    .task-links button
+  ):active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.neo-home, .neo-board, .neo-workspace)
+    :is(button, a, input, select, textarea, .lecture-card) {
+    transition: none;
+  }
+  .neo-board .loading-indicator {
+    animation: none;
+  }
+}

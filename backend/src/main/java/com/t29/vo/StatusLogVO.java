@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 
 public record StatusLogVO(
     Long id,
+    Long registrationId,
     String businessType,
     String fromStatus,
     String toStatus,
@@ -16,6 +17,7 @@ public record StatusLogVO(
   public static StatusLogVO of(StatusLog l) {
     return new StatusLogVO(
         l.getId(),
+        l.getRegistrationId(),
         l.getBusinessType(),
         l.getFromStatus(),
         l.getToStatus(),

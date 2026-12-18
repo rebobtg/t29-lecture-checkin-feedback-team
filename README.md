@@ -2,6 +2,16 @@
 
 软工 2401 第三组课程项目。系统支持学生、讲座主办方和平台管理员，覆盖讲座发布、报名、签到、开讲、反馈及统计。
 
+## 后端验收入口
+
+| 核对内容 | 文件 |
+|---|---|
+| 角色权限、讲座和参与状态图 | [业务需求](docs/requirements.md) |
+| 9 张表、13 条外键和主要索引 | [数据库设计](docs/database-design.md) · [ER 图](docs/lecture-er.png) |
+| 39 个接口方法，含取消报名的兼容路径共 40 个方法与路径组合 | [OpenAPI 导出](docs/api-doc/t29.openapi.json) |
+| 登录、报名签到、反馈、统计、异常及越权 | [Postman 集合](docs/api-test/T29.postman_collection.json) · [运行说明](docs/api-test/README.md) |
+| 测试结果、并发与事务回滚 | [业务流程记录](docs/business-flow-record.md) |
+
 | 角色 | 可以完成的操作 |
 | --- | --- |
 | 学生 | 浏览讲座，报名、取消与重新报名，签到，查询参与记录，提交并查看反馈 |
@@ -28,13 +38,22 @@
 
 Linux 和 macOS 可将同样的环境变量导出到终端，然后运行 `java -jar backend/target/t29-backend.jar`。开发模式下，可在 `http://localhost:8080/doc.html` 查看当前版本的 Knife4j 文档。
 
-模拟数据的演示账号和共享教学口令可在 `database/seed.sql` 的注释查阅。正式数据库请自行初始化账号。
+Windows 启动脚本优先使用 `JAVA_HOME` 下的 Java，其次查找 PATH。进程环境变量优先于项目根目录的 `.env`，脚本退出时会清除临时加载的变量。数据库连接通过 `DB_URL`、`DB_USERNAME`、`DB_PASSWORD` 指定。请分别设置各环境的 `JWT_SECRET`，令牌有效期 `TOKEN_MINUTES` 默认为 120。默认环境为 `dev`，设置 `SPRING_PROFILES_ACTIVE=prod` 后关闭接口文档，保留健康检查。业务时间按北京时间计算。
+
+模拟账号见 `database/seed.sql` 的用户插入语句，共享教学口令见脚本注释。正式数据库请自行初始化账号。讲座时间按北京时间提交，精确到秒，例如 `2030-09-01T14:00:00`。
+
+刚导入后，`student_01` 可以在 1 号讲座报名、在 5 号讲座签到、在 9 号讲座提交反馈。5 号讲座的签到窗口在导入后一小时结束。主办方 `organizer_demo` 可核对 9 号讲座的签到与缺席名单，两人应到、一人到场。只在空库执行建表与导入，已有数据库无需重新建表。可用 `database/verify.sql` 只读核对数据。
 
 ## 验证
 
 - 后端单元测试在 `backend` 目录运行 `mvn test`。
 - MySQL 集成测试需使用单独的测试数据库。先导入同样的结构与模拟数据，设置 `DB_URL`、`DB_USERNAME`、`DB_PASSWORD`、`JWT_SECRET` 和 `T29_INTEGRATION_TEST=true`，再运行 `mvn test`。测试会写入和清理测试数据。
 - 前端在 `frontend` 目录运行 `npm test` 与 `npm run build`。
+- 真实 HTTP 验证需在独立教学库上启动后端。使用 Python 3 在项目根目录执行下列命令，按实际时钟在约一分钟内完成各阶段，覆盖权限、重复提交、满员、到场率和反馈回复。执行后保留新增的模拟账号、场地、讲座和操作历史。省略 `--full-flow` 可只跑基础检查。
+
+```sh
+python scripts/smoke_test.py --base http://127.0.0.1:8080 --full-flow --output .runtime/http-report.json
+```
 
 ## 项目结构
 

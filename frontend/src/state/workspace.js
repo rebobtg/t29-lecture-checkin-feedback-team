@@ -92,14 +92,7 @@ export function createWorkspace(router) {
     FEEDBACK_OPEN: "CLOSE",
   };
   const categories = ["科技前沿", "人文艺术", "职业成长", "学术研究"];
-  const query = reactive({
-    keyword: "",
-    status: "",
-    category: "",
-    page: 1,
-    size: 12,
-    onDate: "",
-  });
+  const query = reactive(normalizeQuery());
   const lectures = ref([]),
     total = ref(0),
     counts = ref({}),

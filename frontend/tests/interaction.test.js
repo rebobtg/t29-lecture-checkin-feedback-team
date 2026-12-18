@@ -62,7 +62,7 @@ test("latest failure still reports and releases loading", async () => {
 test("query parser rejects unsupported status, array inputs, and invalid page", () => {
   assert.deepEqual(
     normalizeQuery({ status: "ADMIN", page: "-8", keyword: ["bad"] }),
-    { keyword: "", status: "", category: "", page: 1, size: 12, onDate: "" },
+    { keyword: "", status: "", category: "", page: 1, size: 6, onDate: "" },
   );
   assert.equal(
     normalizeQuery({ page: "2", status: "CLOSED", onDate: "2026-11-20" }).page,

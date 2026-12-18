@@ -1,0 +1,334 @@
+/* 统一讲座发现、登录和管理工作区的配色与交互状态。 */
+:root {
+  --ink: #182e2a;
+  --muted: #52675f;
+  --line: #d4dfd6;
+  --primary: #1c5b50;
+  --programme-paper: #f3f7f1;
+  --programme-surface: #fcfdf9;
+  --programme-deep: #12312d;
+  --programme-gold: #f2d697;
+  background: var(--programme-paper);
+}
+
+body,
+.login-shell {
+  background: var(--programme-paper);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline-color: #267967;
+}
+
+::selection {
+  background: #cce7d7;
+  color: var(--programme-deep);
+}
+
+.primary:hover:not(:disabled) {
+  background: #15453d;
+}
+
+.secondary,
+.modal {
+  background: var(--programme-surface);
+  border-color: var(--line);
+}
+
+.sidebar {
+  background: var(--programme-deep);
+}
+
+.sidebar nav button.active {
+  background: #ffffff13;
+  color: #f7e5b5;
+}
+
+.avatar {
+  background: #d9eadc;
+  color: #225448;
+}
+
+.search-input input,
+.filter-bar select {
+  background: var(--programme-surface);
+  border-color: var(--line);
+}
+
+.filter-bar .secondary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.filter-bar .secondary:hover:not(:disabled) {
+  background: #15453d;
+  border-color: #15453d;
+}
+
+.search-input input:focus,
+.filter-bar select:focus-visible,
+form input:focus,
+form textarea:focus,
+form select:focus {
+  border-color: #3d8171;
+  box-shadow: 0 0 0 3px #3d817126;
+}
+
+.table-scroll {
+  background: var(--programme-surface);
+  border-color: var(--line);
+}
+
+th,
+.modal-foot {
+  background: #e9f0e8;
+  color: var(--muted);
+}
+
+.task-links {
+  gap: 9px;
+  border: 0;
+}
+
+.task-links button,
+.task-links button:first-child,
+.task-links button:last-child {
+  padding-inline: 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--programme-surface);
+  color: var(--muted);
+}
+
+.task-links button:hover,
+.task-links button[aria-pressed="true"] {
+  background: #e3eee4;
+  border-color: #a1c5af;
+  text-decoration: none;
+}
+
+.task-links button strong,
+.filter-tabs button.active {
+  color: var(--primary);
+}
+
+.filter-tabs button.active {
+  background: #e1eee3;
+  border-color: #c4dccd;
+}
+
+.student-heading h1 {
+  font: 600 clamp(30px, 4.1vw, 57px) / 1.18 var(--font-editorial);
+  letter-spacing: -0.035em;
+}
+
+.student-heading p {
+  display: block;
+}
+
+.feature-lecture {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: stretch;
+  gap: 0;
+  min-height: 355px;
+  padding: 0;
+  margin: 0 0 36px;
+  overflow: hidden;
+  border: 1px solid #1d483f;
+  border-radius: 24px;
+  background: var(--programme-deep);
+  color: #f5f7eb;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.feature-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  gap: 13px;
+  padding: clamp(25px, 4.1vw, 55px);
+}
+
+.feature-copy h2 {
+  font-size: clamp(27px, 3.1vw, 46px);
+  line-height: 1.32;
+  text-wrap: initial;
+}
+
+.feature-speaker {
+  color: #dbe7d8;
+  overflow-wrap: anywhere;
+}
+
+.feature-meta,
+.feature-schedule {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0;
+  color: #d4e4d9;
+}
+
+.feature-meta .badge {
+  padding: 4px 10px;
+}
+
+.feature-schedule > span {
+  margin: 0;
+  color: inherit;
+}
+
+.feature-schedule > svg {
+  color: var(--programme-gold);
+}
+
+.feature-button {
+  margin-top: 7px;
+  padding-inline: 17px;
+  background: var(--programme-gold);
+  border-color: var(--programme-gold);
+  color: #172e27;
+}
+
+.feature-button:hover {
+  background: #ffe5a8;
+  border-color: #ffe5a8;
+}
+
+.feature-button:focus-visible {
+  outline-color: #fff3cc;
+}
+
+.feature-scene.lecture-photo {
+  position: relative;
+  align-self: stretch;
+  height: auto;
+  min-height: 100%;
+  margin: 0;
+  border-radius: 0;
+  background: #234438;
+}
+
+.feature-scene img {
+  position: absolute;
+  inset: 0;
+  object-position: center;
+}
+
+.feature-scene::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: none;
+  pointer-events: none;
+}
+
+.login-story::before {
+  background: none;
+}
+
+.login-story .brand strong span {
+  color: #f7edcf;
+  opacity: 1;
+}
+
+.story-copy {
+  padding-block: 44px;
+}
+
+.story-copy p {
+  margin-top: 14px;
+  color: #e6ecdf;
+}
+
+.auth-box h2 {
+  color: var(--programme-deep);
+}
+
+.lecture-detail {
+  --detail-rule: var(--line);
+  --detail-muted: var(--muted);
+  color: var(--ink);
+}
+
+.detail-topic,
+.detail-calendar,
+.detail-back:hover,
+.detail-copy:hover:not(:disabled) {
+  color: var(--primary);
+}
+
+.detail-opening {
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #e8f0e7;
+}
+
+.collection-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding-block: 19px;
+}
+
+.loading-indicator {
+  width: 17px;
+  height: 17px;
+  border: 2px solid #c5d9ce;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+}
+
+@media (min-width: 701px) {
+  .app-shell .sidebar {
+    background: var(--programme-paper);
+    border-bottom-color: var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading-indicator {
+    animation: programme-spin 720ms linear infinite;
+  }
+}
+
+@keyframes programme-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .feature-lecture {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 26px;
+    border-radius: 17px;
+  }
+
+  .feature-scene.lecture-photo {
+    order: -1;
+    height: clamp(135px, 43vw, 260px);
+  }
+
+  .feature-scene::after {
+    background: none;
+  }
+
+  .login-story {
+    min-height: 226px;
+  }
+
+  .story-copy {
+    padding-block: 26px 9px;
+  }
+}

@@ -37,3 +37,19 @@
 | `code-desk.webp` | Daniil Komov | [Modern Laptop on Wooden Desk](https://www.pexels.com/photo/modern-laptop-on-wooden-desk-with-code-displayed-34803994/) |
 
 两张水彩插画分别位于 `frontend/src/assets/illustrations/anime-campus.webp` 与 `frontend/src/assets/illustrations/anime-library.webp`，描绘虚构的校园讲堂和图书馆场景。v0.7 页面使用主题摄影与这两张插画。
+
+## 知会公告板封面
+
+以下照片存放在 `frontend/src/assets/photos/campus-events/`，供自动封面按讲座主题选用。
+
+| 本地文件 | 摄影师 | 作品页 |
+|---|---|---|
+| `audience.webp` | Marwen Larafa | [讲台与观众全景](https://unsplash.com/photos/speaker-presenting-to-a-large-audience-in-an-auditorium-qzO9a6oQ8AM) |
+| `campus-architecture.webp` | Raymond Yeung | [香港中文大学校园建筑](https://unsplash.com/photos/modern-building-with-people-walking-outside-sA5l7DimlqY) |
+| `campus-seminar.webp` | Vitaly Gariev | [讲堂里的学生讨论](https://unsplash.com/photos/students-talking-and-studying-in-a-lecture-hall-wAgfqXpYqug) |
+| `design-workshop.webp` | Vitaly Gariev | [团队工作坊](https://unsplash.com/photos/team-collaborating-with-sticky-notes-on-glass-wall-TSyD0nGc0Bs) |
+| `gallery.webp` | Alexander Zvir | [摄影展览现场](https://unsplash.com/photos/people-viewing-photographs-in-art-gallery-C2D18toXyhs) |
+| `lab-demo.webp` | ThisisEngineering | [显微镜实验](https://unsplash.com/photos/microscope-with-petri-dish-in-laboratory-bcqDxjddPGk) |
+| `library-study.webp` | Ilia Bronskiy | [大学图书馆](https://unsplash.com/photos/a-library-filled-with-lots-of-books-and-people-sitting-at-tables-gdZ9GPNi_VM) |
+| `roundtable.webp` | The Executive Group | [圆桌讨论](https://unsplash.com/photos/a-panel-discussion-is-taking-place-in-front-of-an-audience-_AN5hrsJbgE) |
+| `tech-talk.webp` | Carlos Gil | [科技主题演讲](https://unsplash.com/photos/speaker-presenting-on-stage-to-an-audience-AsxOJcsaR4g) |

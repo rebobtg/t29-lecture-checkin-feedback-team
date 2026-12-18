@@ -432,9 +432,9 @@ main {
   font-size: 12px;
   margin-top: 36px;
 }
-/* Discovery is a public programme; operation pages retain their working navigation. */
+/* 所有角色使用相同的桌面导航布局。 */
 @media (min-width: 701px) {
-  .student-shell .sidebar {
+  .app-shell .sidebar {
     position: sticky;
     top: 0;
     inset: auto;
@@ -451,60 +451,60 @@ main {
     border-bottom: 1px solid #c8c3b6;
     color: var(--ink);
   }
-  .student-shell .sidebar .brand {
+  .app-shell .sidebar .brand {
     padding: 0;
   }
-  .student-shell .brand strong {
+  .app-shell .brand strong {
     font-size: 32px;
     white-space: nowrap;
   }
-  .student-shell .brand strong span {
+  .app-shell .brand strong span {
     font-size: 8px;
     margin-top: 5px;
     color: #67675d;
   }
-  .student-shell .space-label,
-  .student-shell .nav-divider {
+  .app-shell .space-label,
+  .app-shell .nav-divider {
     display: none;
   }
-  .student-shell .sidebar nav {
+  .app-shell .sidebar nav {
     flex-direction: row;
     gap: 22px;
     align-items: center;
   }
-  .student-shell .sidebar nav button {
+  .app-shell .sidebar nav button {
     color: #69675f;
     padding: 10px 0;
     border-radius: 0;
     background: none;
     gap: 6px;
   }
-  .student-shell .sidebar nav button.active {
+  .app-shell .sidebar nav button.active {
     color: #292f26;
     border-bottom: 1px solid var(--primary);
   }
-  .student-shell .sidebar nav button.active:after {
+  .app-shell .sidebar nav button.active:after {
     display: none;
   }
-  .student-shell .sidebar nav svg {
+  .app-shell .sidebar nav svg {
     display: none;
   }
-  .student-shell .user-mini {
+  .app-shell .user-mini {
     margin: 0 0 0 auto;
     padding: 0;
     border: 0;
     color: var(--ink);
   }
-  .student-shell .user-mini small {
+  .app-shell .user-mini small {
     color: #6b6d61;
   }
-  .student-shell .user-mini > svg {
+  .app-shell .user-mini > svg {
     display: none;
   }
-  .student-shell .workspace {
+  .app-shell .workspace {
     margin-left: 0;
   }
-  .student-shell .topbar {
+  .app-shell .topbar {
     position: fixed;
     top: 21px;
     right: 22px;
@@ -513,11 +513,11 @@ main {
     padding: 0;
     border: 0;
   }
-  .student-shell .topbar .breadcrumb,
-  .student-shell .topbar .demo-label {
+  .app-shell .topbar .breadcrumb,
+  .app-shell .topbar .demo-label {
     display: none;
   }
-  .student-shell main {
+  .app-shell main {
     max-width: 1200px;
     padding: 28px 40px;
   }
@@ -691,11 +691,11 @@ td {
   .lecture-grid:not(.list-view) {
     grid-template-columns: 1fr;
   }
-  .student-shell .sidebar {
+  .app-shell .sidebar {
     padding-left: 30px;
     gap: 32px;
   }
-  .student-shell main {
+  .app-shell main {
     padding-inline: 30px;
   }
 }
@@ -711,7 +711,7 @@ td {
     padding: 0 14px;
   }
   main,
-  .student-shell main {
+  .app-shell main {
     padding: 22px 18px;
   }
   .page-heading {

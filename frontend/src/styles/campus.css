@@ -1,0 +1,1124 @@
+/* 同一套讲座工作区，角色只决定有哪些入口。 */
+:root {
+  --font-editorial: var(--neo-title);
+  --primary: #0a0a0a;
+  --green: #0a0a0a;
+  --line: #000;
+  --press: 3px 3px 0 #000;
+  --neo-panel: clamp(16px, 2vw, 28px);
+}
+body,
+#app,
+.app-shell .workspace,
+.app-shell main {
+  background: var(--neo-paper);
+  color: var(--neo-ink);
+  font-family: var(--neo-body);
+}
+#app :is(h1, h2, h3, .card-title, .brand strong) {
+  font-family: var(--neo-title);
+  font-weight: 800;
+  color: var(--neo-ink);
+  letter-spacing: -0.035em;
+}
+#app
+  :is(
+    time,
+    .badge,
+    .category,
+    .today-label,
+    .lecture-date,
+    .totals dd,
+    .feedback-metrics dd,
+    .activity-state,
+    .detail-topic,
+    .task-links strong,
+    .detail-stage-marker
+  ) {
+  font-family: var(--neo-mono);
+  font-variant-numeric: tabular-nums;
+}
+#app :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--neo-yellow);
+}
+#app :is(input, select, textarea) {
+  color: var(--neo-ink);
+  background-color: #fff;
+  border: var(--neo-line);
+  border-radius: 0;
+  caret-color: #000;
+  min-width: 0;
+  max-width: 100%;
+}
+#app :is(input, select, textarea):focus {
+  background-color: #fffde7;
+}
+#app input[type="checkbox"] {
+  accent-color: black;
+}
+#app
+  :where(
+    .primary,
+    .secondary,
+    .danger,
+    .feature-button,
+    .detail-copy,
+    .detail-back,
+    .participation-actions a,
+    .feedback-actions a,
+    .modal .icon-button,
+    .pagination button,
+    .detail-cancel
+  ) {
+  border: var(--neo-line);
+  border-radius: 0;
+  box-shadow: var(--press);
+  background: var(--neo-white);
+  color: var(--neo-ink);
+  font: 750 14px/1.4 var(--neo-body);
+  padding: 9px 14px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-decoration: none;
+}
+#app .primary {
+  background: var(--neo-yellow);
+}
+#app :is(.danger, .detail-cancel) {
+  background: var(--neo-pink-tint);
+}
+#app .text-button {
+  color: var(--neo-ink);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+#app .text-button:hover {
+  text-decoration: underline;
+}
+#app
+  :is(
+    .primary,
+    .secondary,
+    .feature-button,
+    .detail-copy,
+    .detail-back,
+    .participation-actions a,
+    .feedback-actions a,
+    .pagination button,
+    .icon-button
+  ):hover:not(:disabled) {
+  color: #000;
+  background: var(--neo-lime);
+}
+#app :is(.danger, .detail-cancel):hover:not(:disabled) {
+  background: var(--neo-orange);
+}
+#app button:disabled {
+  opacity: 0.58;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+#app .badge {
+  color: #000;
+  background: #eee;
+  border: var(--neo-line);
+  border-radius: 0;
+  font-size: 12px;
+  padding: 3px 8px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#app .badge.REG_OPEN {
+  background: var(--neo-lime);
+}
+#app .badge.CHECKIN_OPEN {
+  background: var(--neo-blue);
+}
+#app .badge.IN_PROGRESS {
+  background: var(--neo-yellow);
+}
+#app .badge.FEEDBACK_OPEN {
+  background: var(--neo-purple-tint);
+}
+#app .badge.CANCELLED {
+  background: var(--neo-pink-tint);
+}
+#app .badge.DRAFT {
+  background: var(--neo-orange-tint);
+}
+#app :is(.badge, .feature-lecture, .cover, .feature-scene)::after,
+#app .badge::before {
+  content: none;
+}
+#app .sidebar nav a {
+  color: var(--ink);
+  white-space: nowrap;
+  border: 2px solid transparent;
+  border-radius: 0;
+  padding-inline: 8px;
+}
+#app .sidebar nav a:hover {
+  background: var(--neo-blue-tint);
+}
+#app .sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#app .sidebar .brand strong span {
+  font-family: var(--neo-body);
+  font-weight: 600;
+}
+#app .user-mini {
+  max-width: 180px;
+  color: var(--ink);
+}
+#app .user-mini > span {
+  min-width: 0;
+}
+#app .user-mini .avatar {
+  flex-shrink: 0;
+}
+#app .workspace-footer {
+  margin-top: 32px;
+  color: white;
+  background: #000;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  padding: 16px 20px;
+}
+#app .workspace-footer span:first-child {
+  font-weight: 700;
+}
+@media (min-width: 701px) {
+  .app-shell.neo-workspace .sidebar {
+    padding-inline: max(28px, calc((100vw - 1240px) / 2))
+      max(84px, calc((100vw - 1240px) / 2 + 58px));
+    gap: clamp(14px, 3vw, 46px);
+  }
+  .app-shell.neo-workspace .topbar {
+    right: max(27px, calc((100vw - 1240px) / 2));
+  }
+  .app-shell.neo-workspace main {
+    max-width: 1296px;
+    margin-inline: auto;
+    padding: 30px 28px;
+  }
+  .app-shell.neo-workspace .sidebar nav {
+    gap: clamp(4px, 1vw, 14px);
+    min-width: 0;
+  }
+  .app-shell .sidebar nav :is(button, a) {
+    font-size: 14px;
+    font-weight: 650;
+  }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .app-shell.neo-workspace .sidebar {
+    height: auto;
+    min-height: 74px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 24px 12px;
+  }
+  #app .user-mini {
+    margin-right: 62px;
+  }
+  .app-shell.neo-workspace .sidebar nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .app-shell.neo-workspace .sidebar nav :is(button, a) {
+    min-height: 36px;
+    padding: 5px 9px;
+    font-size: 13px;
+  }
+  .app-shell.neo-workspace .topbar {
+    top: 9px;
+  }
+}
+/* 工作台像一张横向讲座票，操作按钮始终靠右。 */
+#app .neo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  isolation: isolate;
+  padding: 22px 28px;
+}
+#app .neo-heading h1 {
+  font-size: clamp(30px, 4vw, 54px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+#app .neo-heading p {
+  font-weight: 500;
+  line-height: 1.6;
+}
+#app .neo-heading .heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+#app .broadcast-art {
+  width: clamp(175px, 24vw, 314px);
+  height: 136px;
+  flex: none;
+  margin: -19px 0;
+}
+#app .heading-actions .primary {
+  min-height: 48px;
+  font-size: 16px;
+  box-shadow: 4px 4px 0 #000;
+}
+#app .task-links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 26px;
+}
+#app .task-links button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  min-height: 68px;
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: var(--press);
+  background: var(--slot);
+}
+#app .task-links button:nth-child(1) {
+  --slot: var(--neo-blue-tint);
+}
+#app .task-links button:nth-child(2) {
+  --slot: var(--neo-orange-tint);
+}
+#app .task-links button:nth-child(3) {
+  --slot: #e8fbb7;
+}
+#app .task-links button:nth-child(4) {
+  --slot: var(--neo-purple-tint);
+}
+#app .task-links strong {
+  margin-left: auto;
+  font-size: 29px;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+#app .task-links button[aria-pressed="true"] {
+  background: var(--neo-yellow);
+  box-shadow: inset 0 -4px 0 black;
+}
+#app .task-links button svg {
+  color: #000;
+}
+#app .collection .section-head {
+  margin-bottom: 14px;
+}
+#app .filter-tabs button {
+  font-weight: 650;
+  min-height: 36px;
+}
+#app .neo-board .filter-tabs button.active,
+#app .view-switch button.active {
+  background: var(--neo-blue);
+}
+#app .neo-board .lecture-grid .lecture-card {
+  padding: 0;
+  overflow: visible;
+  box-shadow: 4px 4px 0 #000;
+}
+#app .lecture-card .cover,
+#app .lecture-photo,
+#app .lecture-photo img {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#app .lecture-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+}
+#app .lecture-grid .cover {
+  overflow: hidden;
+  margin: var(--neo-line-width);
+}
+#app .lecture-grid:not(.list-view) .card-body {
+  padding: 16px;
+}
+#app .lecture-grid .card-title {
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#app .lecture-card .card-footer button {
+  font-weight: 750;
+}
+#app .lecture-card.is-archived {
+  opacity: 1;
+}
+#app .list-view .card-body {
+  padding: 12px 140px 12px 0;
+}
+#app .list-view .lecture-date {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--neo-yellow);
+  border-right: var(--neo-line);
+}
+#app .list-view .lecture-date strong {
+  font-weight: 800;
+}
+@media (min-width: 701px) {
+  #app .list-view .lecture-card {
+    display: grid;
+    grid-template-columns: 74px 176px minmax(0, 1fr);
+    gap: 0;
+  }
+  #app .list-view.compact .lecture-card {
+    grid-template-columns: 65px 126px minmax(0, 1fr);
+  }
+  #app .list-view .lecture-card .cover {
+    width: auto;
+    height: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    position: relative;
+    aspect-ratio: auto;
+    min-height: 98px;
+  }
+  #app .list-view.compact .cover {
+    min-height: 76px;
+  }
+  #app .list-view .cover .lecture-photo {
+    position: absolute;
+    inset: 0;
+  }
+  #app .list-view .card-body {
+    padding-left: 16px;
+    min-height: 112px;
+  }
+  #app .list-view .card-topline .badge {
+    right: 15px;
+    top: 11px;
+  }
+  #app .list-view .card-footer {
+    right: 15px;
+    bottom: 5px;
+  }
+  #app .list-view .card-footer button {
+    min-height: 32px;
+  }
+  #app .list-view.compact .card-title {
+    font-size: 18px;
+  }
+}
+/* 讲座详情与管理操作 */
+#app .lecture-detail {
+  --detail-rule: #000;
+  --detail-muted: #383838;
+  color: var(--ink);
+}
+#app .detail-toolbar {
+  margin: 0 0 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#app .lecture-detail .detail-editorial-hero {
+  background: var(--neo-blue-tint);
+  border: 3px solid black;
+  box-shadow: var(--neo-shadow);
+  padding: 0;
+  margin: 0 0 30px;
+  gap: 0;
+  min-width: 0;
+}
+#app .detail-title-column {
+  padding: clamp(18px, 2.4vw, 34px);
+}
+#app .detail-title-column h1 {
+  font-size: clamp(26px, 3vw, 44px);
+  line-height: 1.24;
+}
+#app .detail-labels {
+  margin-top: 15px;
+  gap: 10px;
+}
+#app .detail-topic {
+  color: black;
+  font-weight: 750;
+}
+#app .detail-byline {
+  margin: 16px 0;
+  gap: 5px;
+}
+#app .detail-opening {
+  border: 0;
+  border-radius: 0;
+  padding: 12px 0 0;
+  border-top: 2px dashed black;
+  gap: 15px;
+  background: none;
+}
+#app .detail-calendar {
+  color: var(--ink);
+  background: var(--neo-yellow);
+  border: var(--neo-line);
+  padding: 5px 10px;
+  box-shadow: var(--press);
+}
+#app .detail-calendar strong {
+  font: 750 28px/1.1 var(--neo-mono);
+}
+#app .detail-cover {
+  margin: 3px;
+}
+#app .detail-cover .lecture-photo {
+  flex: 1;
+  min-height: 220px;
+  aspect-ratio: auto;
+  border: 0;
+}
+#app .detail-cover figcaption {
+  display: none;
+}
+#app
+  :is(
+    .panel,
+    .detail-management,
+    .detail-reading-column,
+    .feedback-surface,
+    .modal,
+    .toast,
+    .detail-unavailable
+  ) {
+  border: var(--neo-line);
+  border-radius: 0;
+  background: var(--neo-white);
+  box-shadow: var(--neo-shadow);
+  color: var(--ink);
+  min-width: 0;
+}
+#app
+  :is(.panel, .detail-reading-column, .detail-management, .feedback-surface) {
+  padding: var(--neo-panel);
+}
+#app .detail-content-grid {
+  gap: 24px;
+}
+#app .detail-management {
+  background: var(--neo-orange-tint);
+  padding: 18px;
+}
+#app .detail-management-status {
+  border-color: black;
+}
+#app .detail-management-actions {
+  gap: 13px;
+}
+#app .detail-management-actions button {
+  width: 100%;
+  white-space: normal;
+}
+#app .detail-management :is(p, svg, .detail-management-status) {
+  color: var(--ink);
+}
+#app .detail-cancel {
+  width: 100%;
+  margin-top: 16px;
+}
+#app .detail-section {
+  border-color: #000;
+  border-width: 2px;
+}
+#app .detail-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+#app
+  .lecture-detail
+  :is(
+    .detail-summary,
+    .detail-facts dd,
+    .detail-facts dt,
+    .detail-facts svg,
+    .detail-log-content svg,
+    .detail-log-remark,
+    .detail-stage-marker,
+    .detail-stages li
+  ) {
+  color: var(--ink);
+}
+#app .detail-stage-marker {
+  border: 2px solid #000;
+  background: #fff;
+  box-shadow: 2px 2px 0 black;
+}
+#app .is-done .detail-stage-marker {
+  background: var(--neo-lime);
+}
+#app .is-current .detail-stage-marker {
+  background: var(--neo-yellow);
+  box-shadow: 3px 3px 0 #000;
+}
+#app .detail-log-entry {
+  border-color: #111;
+  border-bottom-style: dashed;
+}
+#app .detail-extension {
+  margin-top: 24px;
+}
+#app [data-panel="feedback-management"] {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#app [data-panel="student-participation"] {
+  background: var(--neo-purple-tint);
+}
+#app [data-panel="feedback-link"] {
+  background: var(--neo-lime);
+}
+#app [data-panel="feedback-link"]:not(:has(a)) {
+  display: none;
+}
+#app
+  :is(
+    .participation-actions,
+    .roster-controls,
+    .feedback-actions,
+    .heading-actions
+  ) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+#app .participation-actions {
+  margin-top: 15px;
+}
+#app .panel h2 {
+  margin-top: 0;
+}
+#app :is(.panel, .feedback-module, .modal) :is(h2, h3) {
+  line-height: 1.35;
+}
+#app
+  :is(
+    .feedback-module,
+    .profile-grid,
+    .activity-summary,
+    .detail-extension,
+    .panel
+  ) {
+  color: var(--ink);
+}
+#app .feedback-heading.neo-heading {
+  background: var(--neo-pink-tint);
+  margin-bottom: 22px;
+}
+#app .feedback-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+  gap: 12px;
+}
+#app .feedback-metrics div {
+  border: var(--neo-line);
+  border-radius: 0;
+  padding: 12px;
+  background: var(--neo-blue-tint);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#app .feedback-metrics div:nth-child(2n) {
+  background: var(--neo-purple-tint);
+}
+#app .feedback-metrics div:nth-child(3n) {
+  background: var(--neo-orange-tint);
+}
+#app .feedback-metrics div:nth-child(4) {
+  background: #e8fbb7;
+}
+#app .feedback-metrics div:nth-child(5) {
+  background: #fff2a6;
+}
+#app .feedback-metrics dd {
+  font-size: clamp(18px, 2vw, 27px);
+  color: #000;
+  letter-spacing: -0.055em;
+  font-weight: 750;
+}
+#app .feedback-metrics dt {
+  font-weight: 650;
+  color: black;
+}
+#app .feedback-list > li {
+  border: var(--neo-line);
+  border-radius: 0;
+  background: white;
+}
+#app :is(.feedback-table, .table-scroll) {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-color: black #f1f1e8;
+  border: var(--neo-line);
+  border-radius: 0;
+}
+#app table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: collapse;
+  font: 500 14px/1.55 var(--neo-body);
+}
+#app table :is(td, th) {
+  border-bottom: var(--neo-line);
+  padding: 13px 12px;
+  color: var(--ink);
+  text-align: left;
+}
+#app table th {
+  background: var(--neo-blue-tint);
+  font-weight: 750;
+}
+#app table tr:last-child td {
+  border-bottom: 0;
+}
+#app tbody tr:hover {
+  background: #fff6c8;
+}
+#app .secure-pill,
+#app .avatar.small {
+  border: var(--neo-line);
+  border-radius: 0;
+  color: #000;
+  background: var(--neo-lime);
+}
+#app .secure-pill {
+  padding: 8px;
+}
+#app .avatar.small {
+  white-space: nowrap;
+  font-size: 12px;
+  min-width: 36px;
+  min-height: 36px;
+  flex-shrink: 0;
+  background: var(--neo-purple-tint);
+}
+#app .modal-backdrop {
+  background: rgb(0 0 0 / 52%);
+  backdrop-filter: none;
+}
+#app .modal {
+  border-width: 3px;
+  box-shadow: 8px 8px 0 black;
+}
+#app .modal-head {
+  background: var(--neo-pink-tint);
+  border-bottom: var(--neo-line);
+}
+#app .modal-foot {
+  background: var(--neo-paper);
+  border-top: var(--neo-line);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+#app .modal .icon-button {
+  padding: 6px;
+  min-height: 34px;
+}
+#app .modal .form-section {
+  border-color: black;
+}
+#app .modal :is(label, legend) {
+  font-weight: 700;
+  color: var(--ink);
+}
+#app .modal .cover-option :is(img, .cover-auto) {
+  border-radius: 0;
+}
+#app .modal .cover-option:has(input:checked) {
+  background: var(--neo-yellow);
+  box-shadow: var(--press);
+}
+#app .toast {
+  background: var(--neo-lime);
+  font-weight: 700;
+}
+#app :is(.error, .feedback-error, .feedback-reply-error) {
+  background: var(--neo-pink-tint);
+  border: var(--neo-line);
+  color: #650021;
+  border-radius: 0;
+  padding: 12px;
+}
+#app .toast svg {
+  color: black;
+}
+@media (max-width: 1050px) {
+  #app .broadcast-art {
+    display: none;
+  }
+  #app .task-links {
+    gap: 12px;
+  }
+  #app .task-links button {
+    padding: 10px;
+    gap: 5px;
+    font-size: 14px;
+  }
+  #app .task-links strong {
+    font-size: 24px;
+  }
+}
+@media (max-width: 850px) {
+  #app .task-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #app .neo-heading {
+    padding: 18px;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  #app .neo-heading .heading-actions {
+    flex-shrink: 1;
+  }
+  #app .detail-content-grid.has-management {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #app .detail-management {
+    grid-row: 1;
+    position: static;
+  }
+}
+@media (max-width: 700px) {
+  #app .app-shell .sidebar {
+    padding: 20px 16px;
+    max-width: 90vw;
+    overflow-y: auto;
+  }
+  #app .sidebar nav {
+    gap: 6px;
+  }
+  #app .sidebar .brand {
+    padding: 0;
+  }
+  #app .sidebar .space-label {
+    margin: 24px 0 10px;
+  }
+  #app .topbar {
+    border-bottom: var(--neo-line);
+    background: var(--neo-paper);
+  }
+  #app .topbar .breadcrumb {
+    font-weight: 800;
+  }
+  #app main {
+    min-width: 0;
+  }
+  #app .task-links button {
+    min-height: 56px;
+    font-size: 13px;
+  }
+  #app .task-links svg {
+    display: none;
+  }
+  #app .lecture-detail .detail-editorial-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #app .detail-cover .lecture-photo {
+    min-height: 0;
+    aspect-ratio: 2/1;
+  }
+  #app .neo-heading {
+    align-items: flex-start;
+  }
+  #app .heading-actions .primary {
+    font-size: 14px;
+    min-height: 40px;
+  }
+  #app .detail-toolbar {
+    gap: 7px;
+  }
+  #app .detail-toolbar button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  #app .list-view .card-body {
+    padding: 12px;
+    min-height: auto;
+  }
+  #app .list-view .card-topline .badge,
+  #app .list-view .card-footer {
+    position: static;
+  }
+  #app .list-view .card-footer {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  #app .list-view .card-footer button {
+    min-height: 36px;
+  }
+  #app .list-view .lecture-card {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 0;
+  }
+  #app .list-view .lecture-date {
+    grid-row: 1/3;
+  }
+  #app .list-view .lecture-date strong {
+    font-size: 23px;
+  }
+  #app .list-view .lecture-card .cover {
+    display: block;
+    width: auto;
+    height: 116px;
+    justify-self: stretch;
+    aspect-ratio: auto;
+  }
+  #app .list-view .lecture-card .cover .lecture-photo {
+    height: 100%;
+    width: 100%;
+  }
+  #app .collection .section-head {
+    flex-wrap: wrap;
+  }
+  #app .neo-board .collection-actions {
+    gap: 9px;
+  }
+  #app .neo-board .heading-actions {
+    gap: 9px;
+  }
+  #app .workspace-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #app .feedback-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #app :is(.filter-bar, .feedback-actions, .form-grid) > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  #app :is(.panel, .feedback-surface) {
+    padding: 14px;
+  }
+  #app [data-panel="feedback-management"] {
+    padding: 0;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #app .neo-board :is(.lecture-grid .lecture-card, .task-links button):hover,
+  #app .neo-flow li:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 #000;
+  }
+  #app :is(.neo-flow li, .task-links button, .lecture-card) {
+    transition:
+      transform 0.16s,
+      box-shadow 0.16s;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #app button:not(:disabled, :is(.cover, .card-title)):active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+  .campus-reveal {
+    animation: campus-enter 0.32s ease-out;
+  }
+  @keyframes campus-enter {
+    from {
+      opacity: 0.6;
+      translate: 0 9px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app *,
+  #app *::before,
+  #app *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  #app button:active:not(:disabled) {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+/* 标题跟随海报文字区宽度缩放，预留右侧麦克风的空间。 */
+.neo-poster-copy {
+  container-type: inline-size;
+  min-width: 0;
+}
+#app .neo-poster h1 {
+  font-size: clamp(23px, 19.4cqi, 73px);
+  letter-spacing: -0.065em;
+  line-height: 1.14;
+}
+#app .neo-poster-copy p {
+  text-wrap: pretty;
+}
+#app .modal .cover-picker .cover-option {
+  border: var(--neo-line);
+  border-radius: 0;
+  padding: 2px 8px 2px 2px;
+}
+#app .modal .cover-option img {
+  order: -1;
+  border: 0;
+  border-radius: 0;
+}
+#app .modal .cover-option input {
+  accent-color: black;
+}
+#app .pagination {
+  color: var(--muted);
+}
+#app .pagination span {
+  color: inherit;
+}
+#app .filter-bar {
+  margin-bottom: 18px;
+}
+#app .feedback-module .feedback-table {
+  margin-top: 15px;
+}
+#app .modal :is(.error, .hint),
+#app .modal-head h2 {
+  overflow-wrap: anywhere;
+}
+#app .lecture-detail .detail-management {
+  top: 100px;
+}
+#app .lecture-detail .detail-management :is(.primary, .secondary) {
+  border: var(--neo-line);
+}
+#app .app-shell .sidebar .user-mini:hover {
+  background: var(--neo-blue-tint);
+}
+#app :is(.lecture-detail, .modal, .panel) {
+  scroll-margin-top: 95px;
+}
+#app :is(button, input, textarea, a, select) {
+  scroll-margin-block: 95px 20px;
+}
+#app .neo-workspace .feedback-surface .feedback-metrics {
+  margin-bottom: 22px;
+}
+#app .app-shell .filter-bar input:focus-visible {
+  outline-offset: 1px;
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  #app .lecture-detail .detail-management {
+    top: 139px;
+  }
+  #app :is(button, input, textarea, a, select) {
+    scroll-margin-top: 139px;
+  }
+}
+@media (max-width: 700px) {
+  #app .record-table {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+  }
+  #app .record-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #app .record-table :is(tbody, tr) {
+    display: block;
+  }
+  #app .record-table tr + tr {
+    border-top: 3px solid #000;
+  }
+  #app .record-table td {
+    display: grid;
+    grid-template-columns: 5em minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    justify-items: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 9px 10px;
+    border-bottom: 0;
+  }
+  #app .record-table td:first-child {
+    background: var(--neo-blue-tint);
+    border-bottom: var(--neo-line);
+  }
+  #app .record-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+  }
+  #app .record-table .table-title {
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+  }
+  #app .record-table td button {
+    background: var(--neo-yellow);
+    border: var(--neo-line);
+    padding: 6px 10px;
+    box-shadow: 2px 2px 0 black;
+    border-radius: 0;
+  }
+  #app .app-shell main .neo-heading > div:first-child {
+    width: 100%;
+  }
+  #app .neo-heading p {
+    text-wrap: pretty;
+  }
+  #app :is(.page-venues, .page-users) .panel .filter-bar {
+    display: flex;
+    gap: 10px;
+  }
+  #app :is(.page-venues, .page-users) .filter-bar .search-input {
+    flex: 1;
+    min-width: 0;
+  }
+  #app .lecture-detail .detail-management {
+    position: static;
+  }
+}
+@media (max-width: 540px) {
+  .neo-home .neo-frame {
+    width: calc(100% - 36px);
+  }
+  #app .neo-poster {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+  #app .neo-heading .heading-actions {
+    gap: 10px;
+  }
+}

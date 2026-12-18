@@ -46,7 +46,7 @@ public class ParticipationController {
   @Operation(summary = "查询本人的报名分页")
   @GetMapping("/me/registrations")
   public Result<PageVO<RegistrationView>> mine(
-      @RequestParam(defaultValue = "1") @Min(1) long page,
+      @RequestParam(defaultValue = "1") @Min(1) @Max(Integer.MAX_VALUE) long page,
       @RequestParam(defaultValue = "10") @Min(1) @Max(100) long size,
       @RequestParam(required = false) @Pattern(regexp = STATUSES) String status,
       @RequestParam(required = false) @Positive Long lectureId) {
@@ -74,7 +74,7 @@ public class ParticipationController {
   @Operation(summary = "主办方查询报名名单")
   @GetMapping("/lectures/{id}/registrations")
   public Result<PageVO<RegistrationView>> registrations(@PathVariable @Positive long id,
-      @RequestParam(defaultValue = "1") @Min(1) long page,
+      @RequestParam(defaultValue = "1") @Min(1) @Max(Integer.MAX_VALUE) long page,
       @RequestParam(defaultValue = "10") @Min(1) @Max(100) long size,
       @RequestParam(required = false) @Pattern(regexp = STATUSES) String status) {
     return Result.ok(service.roster(id, page, size, status, false));
@@ -83,7 +83,7 @@ public class ParticipationController {
   @Operation(summary = "主办方查询真实签到名单")
   @GetMapping("/lectures/{id}/checkins")
   public Result<PageVO<RegistrationView>> checkins(@PathVariable @Positive long id,
-      @RequestParam(defaultValue = "1") @Min(1) long page,
+      @RequestParam(defaultValue = "1") @Min(1) @Max(Integer.MAX_VALUE) long page,
       @RequestParam(defaultValue = "10") @Min(1) @Max(100) long size) {
     return Result.ok(service.roster(id, page, size, null, true));
   }
@@ -91,7 +91,7 @@ public class ParticipationController {
   @Operation(summary = "主办方查询缺席名单")
   @GetMapping("/lectures/{id}/absences")
   public Result<PageVO<RegistrationView>> absences(@PathVariable @Positive long id,
-      @RequestParam(defaultValue = "1") @Min(1) long page,
+      @RequestParam(defaultValue = "1") @Min(1) @Max(Integer.MAX_VALUE) long page,
       @RequestParam(defaultValue = "10") @Min(1) @Max(100) long size) {
     return Result.ok(service.roster(id, page, size, "NO_SHOW", false));
   }

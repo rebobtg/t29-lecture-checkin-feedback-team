@@ -69,21 +69,23 @@ const { data, error, loading, reload } = useParticipationQuery(
   </div>
   <template v-else-if="data">
     <div v-if="data.records.length" class="table-scroll">
-      <table>
+      <table class="record-table">
         <thead>
           <tr>
-            <th>学生</th>
-            <th>参与状态</th>
-            <th>报名时间</th>
-            <th>签到时间</th>
+            <th scope="col">学生</th>
+            <th scope="col">参与状态</th>
+            <th scope="col">报名时间</th>
+            <th scope="col">签到时间</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="row in data.records" :key="row.id">
-            <td>{{ row.studentName }} · #{{ row.studentId }}</td>
-            <td>{{ participationStates[row.status] }}</td>
-            <td>{{ datetime(row.createdAt) }}</td>
-            <td>{{ datetime(row.checkedAt) }}</td>
+            <td data-label="学生">
+              {{ row.studentName }} · #{{ row.studentId }}
+            </td>
+            <td data-label="参与状态">{{ participationStates[row.status] }}</td>
+            <td data-label="报名时间">{{ datetime(row.createdAt) }}</td>
+            <td data-label="签到时间">{{ datetime(row.checkedAt) }}</td>
           </tr>
         </tbody>
       </table>

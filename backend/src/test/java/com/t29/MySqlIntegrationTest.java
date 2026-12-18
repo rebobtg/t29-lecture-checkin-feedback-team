@@ -27,12 +27,16 @@ import org.springframework.boot.test.mock.mockito.SpyBean;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 
-/** Runs against a separately initialized MySQL 8 test database. No in-memory substitute. */
+/** 仅在单独初始化的 MySQL 8 教学测试库运行。失败时禁止打印请求头和登录响应。 */
 @SpringBootTest
 @AutoConfigureMockMvc(print = org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrint.NONE)
 @EnabledIfEnvironmentVariable(named = "T29_INTEGRATION_TEST", matches = "true")
 class MySqlIntegrationTest {
   @Autowired LectureService lectures;
+  @Autowired com.t29.feedback.service.FeedbackService feedback;
+  @Autowired com.t29.feedback.service.StatService statistics;
+  @Autowired com.t29.registration.ParticipationService participation;
+  @Autowired org.springframework.transaction.support.TransactionTemplate transaction;
   @Autowired UserMapper users;
   @Autowired JdbcTemplate jdbc;
   @Autowired MockMvc mvc;
@@ -132,12 +136,133 @@ class MySqlIntegrationTest {
   }
 
   @Test
+  @org.junit.jupiter.api.extension.ExtendWith(org.springframework.boot.test.system.OutputCaptureExtension.class)
+  void registrationLogOnlyAppearsAfterCommit(org.springframework.boot.test.system.CapturedOutput output) {
+    var lecture = move(draft(), "PUBLISH");
+    CurrentUser.set(users.selectById(4L));
+    // 用真实的外层事务回滚一次，再验证同一学生可以重新报名且仅打印已提交的编号。
+    transaction.executeWithoutResult(status -> {
+      var row = participation.register(lecture.getId());
+      assertFalse(output.getAll().contains("registrationId=" + row.getId() + " "));
+      status.setRollbackOnly();
+    });
+    var saved = participation.register(lecture.getId());
+    assertTrue(output.getAll().contains("registrationId=" + saved.getId() + " "));
+  }
+
+  @Test
+  void reRegistrationUsesLatestEffectiveDateButRetainsOriginalTrace() {
+    now("2034-12-30T08:00:00");
+    var lecture = move(draft(), "PUBLISH");
+    CurrentUser.set(users.selectById(4L));
+    var first = participation.register(lecture.getId());
+    participation.cancel(first.getId());
+    now("2034-12-31T10:15:00");
+    var last = participation.register(lecture.getId());
+    assertEquals(first.getId(), last.getId());
+    assertEquals(LocalDateTime.parse("2034-12-31T10:15:00"), last.getCreatedAt());
+    var history = participation.history(last.getId());
+    assertEquals(first.getCreatedAt(), history.getFirst().createdAt());
+    assertEquals(last.getCreatedAt(), history.getLast().createdAt());
+    CurrentUser.set(users.selectById(1L));
+    var days = statistics.trend(LocalDate.of(2034, 12, 30), LocalDate.of(2034, 12, 31), "day");
+    assertEquals(1, days.size());
+    assertEquals("2034-12-31", days.getFirst().getDate());
+    assertEquals(1, days.getFirst().getRegistrationCount());
+  }
+
+  @Test
+  void lastFractionOfCheckinWindowMustNotRoundIntoStartTime() {
+    var lecture = move(draft(), "PUBLISH");
+    CurrentUser.set(users.selectById(4L));
+    var row = participation.register(lecture.getId());
+    CurrentUser.set(users.selectById(2L));
+    now("2035-01-01T10:10:00");
+    move(lecture, "OPEN_CHECKIN");
+    CurrentUser.set(users.selectById(4L));
+    now("2035-01-01T10:19:59.999999");
+    var checked = participation.checkinForRegistration(row.getId());
+    assertTrue(checked.getCheckedAt().isBefore(lecture.getStartAt()), checked.getCheckedAt().toString());
+    assertEquals(checked.getCheckedAt(), participation.history(row.getId()).getLast().createdAt());
+  }
+
+  @Test
   void subsecondLectureScheduleCannotCollapseWhenSavedToMysql() {
     var t = LocalDateTime.of(2035, 1, 2, 10, 0);
     var input = new LectureInput("时间精度测试", "模拟讲座", "模拟讲者", "人文艺术", 10L, 20,
         t, t, t.plusNanos(1), t.plusHours(1), t.plusDays(1), null, "auto");
     var error = assertThrows(BusinessException.class, () -> lectures.create(input));
     assertEquals(400, error.getStatus());
+  }
+
+  @Test
+  void registrationCannotLeakForeignDraftThroughConflictMessage() {
+    var lecture = draft();
+    CurrentUser.set(users.selectById(4L));
+    var error = assertThrows(BusinessException.class, () -> participation.register(lecture.getId()));
+    assertEquals(404, error.getStatus());
+    var checkin = assertThrows(BusinessException.class,
+        () -> participation.checkinForLecture(lecture.getId()));
+    assertEquals(404, checkin.getStatus());
+    var rating = new com.t29.feedback.dto.FeedbackCreateDTO();
+    rating.setLectureId(lecture.getId());
+    var review = assertThrows(BusinessException.class, () -> feedback.create(rating));
+    assertEquals(404, review.getStatus());
+  }
+
+  @Test
+  void simultaneousCheckinsViaBothEndpointsLeaveOneReceiptAndOneTrace() throws Exception {
+    var lecture = move(draft(), "PUBLISH");
+    CurrentUser.set(users.selectById(4L));
+    long id = participation.register(lecture.getId()).getId();
+    CurrentUser.set(users.selectById(2L));
+    now("2035-01-01T10:10:00");
+    move(lecture, "OPEN_CHECKIN");
+    String bearer = token("student_01");
+    var barrier = new CyclicBarrier(2);
+    try (var pool = Executors.newFixedThreadPool(2)) {
+      List<Future<Integer>> calls = new ArrayList<>();
+      for (String path : List.of("/api/lectures/" + lecture.getId() + "/checkins",
+          "/api/registrations/" + id + "/checkins")) {
+        calls.add(pool.submit(() -> {
+          barrier.await(5, TimeUnit.SECONDS);
+          return mvc.perform(post(path).header("Authorization", bearer))
+              .andReturn().getResponse().getStatus();
+        }));
+      }
+      var results = List.of(calls.getFirst().get(10, TimeUnit.SECONDS),
+          calls.getLast().get(10, TimeUnit.SECONDS));
+      assertEquals(List.of(200, 409), results.stream().sorted().toList());
+    }
+    assertEquals(1, jdbc.queryForObject("""
+        SELECT COUNT(*) FROM lecture_checkin c
+        JOIN participation_process_record p ON p.registration_id=c.registration_id
+        JOIN business_status_log b ON b.registration_id=c.registration_id
+        WHERE c.registration_id=? AND p.action='CHECK_IN' AND b.to_status='CHECKED_IN'
+        """, Integer.class, id));
+  }
+
+  @Test
+  void auditClockMatchesLectureClock() {
+    var lecture = draft();
+    assertEquals(LocalDateTime.parse("2035-01-01T09:00:00"),
+        lectures.logs(lecture.getId()).getFirst().createdAt());
+  }
+
+  @Test
+  void organizerCanTraceStatusLogToTheActualRegistration() throws Exception {
+    var lecture = move(draft(), "PUBLISH");
+    String path = "/api/lectures/" + lecture.getId();
+    var response = mvc.perform(post(path + "/registrations")
+            .header("Authorization", token("student_01")))
+        .andExpect(status().isOk()).andReturn().getResponse();
+    int id = json.readTree(response.getContentAsByteArray()).at("/data/id").intValue();
+    assertTrue(id > 0);
+    mvc.perform(get(path + "/status-logs").header("Authorization", token("organizer_demo")))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.data[0].registrationId").value(id))
+        .andExpect(jsonPath("$.data[0].actorId").value(4))
+        .andExpect(jsonPath("$.data[0].toStatus").value("REGISTERED"));
   }
 
   @Test
@@ -179,7 +304,8 @@ class MySqlIntegrationTest {
         .when(
             org.springframework.test.util.AopTestUtils.<StatusLogService>getUltimateTargetObject(
                 logs))
-        .append(eq(v.getId()), isNull(), eq("LECTURE"), eq("DRAFT"), eq("REG_OPEN"), anyString());
+        .append(eq(v.getId()), isNull(), eq("LECTURE"), eq("DRAFT"), eq("REG_OPEN"), anyString(),
+            any(LocalDateTime.class));
     assertThrows(IllegalStateException.class, () -> move(v, "PUBLISH"));
     assertEquals(
         "DRAFT",
@@ -314,6 +440,49 @@ class MySqlIntegrationTest {
         Integer.class, v.getId()));
   }
 
+  private int sessionUpdates() {
+    return jdbc.queryForObject("SHOW SESSION STATUS LIKE 'Com_update'",
+        (rs, row) -> rs.getInt(2));
+  }
+
+  @org.junit.jupiter.params.ParameterizedTest
+  @org.junit.jupiter.params.provider.ValueSource(strings = {"START", "CANCEL"})
+  @org.springframework.transaction.annotation.Transactional
+  void bulkTransitionsPreserveEveryRecordWithoutPerStudentUpdates(String action) {
+    var v = move(draft(), "PUBLISH");
+    now("2035-01-01T10:10:00");
+    var open = move(v, "OPEN_CHECKIN");
+    for (int student = 4; student <= 15; student++) {
+      String state = student == 15 ? "CANCELLED" : student < 9 ? "CHECKED_IN" : "REGISTERED";
+      jdbc.update("INSERT INTO lecture_registration(lecture_id,student_id,status) VALUES(?,?,?)",
+          v.getId(), student, state);
+    }
+    jdbc.update("INSERT INTO lecture_checkin(registration_id,checked_at)"
+        + " SELECT id,'2035-01-01 10:12:00' FROM lecture_registration"
+        + " WHERE lecture_id=? AND status='CHECKED_IN'", v.getId());
+    now("2035-01-01T10:20:00");
+    int before = sessionUpdates();
+    move(open, action);
+    int writes = sessionUpdates() - before;
+    assertEquals(11, jdbc.queryForObject("""
+        SELECT COUNT(*) FROM lecture_registration r
+        JOIN participation_process_record p ON r.id=p.registration_id
+        JOIN business_status_log b ON b.registration_id=r.id AND b.to_status=r.status
+        WHERE r.lecture_id=? AND r.student_id<>15 AND r.version=1
+          AND p.actor_id=2 AND b.actor_id=2 AND p.remark=b.remark AND p.created_at=b.created_at
+        """, Integer.class, v.getId()));
+    assertEquals("START".equals(action) ? 5 : 0, jdbc.queryForObject(
+        "SELECT COUNT(*) FROM lecture_registration WHERE lecture_id=? AND status='ATTENDED'",
+        Integer.class, v.getId()));
+    assertEquals("START".equals(action) ? 11 : 0, jdbc.queryForObject(
+        "SELECT SUM(eligible_at_cutoff) FROM lecture_registration WHERE lecture_id=?",
+        Integer.class, v.getId()));
+    assertEquals(0, jdbc.queryForObject(
+        "SELECT version FROM lecture_registration WHERE lecture_id=? AND student_id=15",
+        Integer.class, v.getId()));
+    assertTrue(writes > 0 && writes <= 3, "讲座和两组报名最多执行三次更新，实际 " + writes);
+  }
+
   @Test
   void startFixesCutoffRosterAndRollsBackEveryParticipantIfALogFails() throws Exception {
     var v = move(draft(), "PUBLISH");
@@ -333,10 +502,12 @@ class MySqlIntegrationTest {
     mvc.perform(post(lecture + "/checkins").header("Authorization", b)).andExpect(status().isConflict());
     CurrentUser.set(users.selectById(2L));
     var logger = org.springframework.test.util.AopTestUtils.<StatusLogService>getUltimateTargetObject(logs);
-    doThrow(new IllegalStateException("模拟缺席日志失败")).when(logger).append(eq(v.getId()), anyLong(),
-        eq("REGISTRATION"), eq("REGISTERED"), eq("NO_SHOW"), anyString());
+    doThrow(new IllegalStateException("模拟缺席日志失败")).when(logger).appendBatch(
+        argThat(batch -> batch.lectureId() == v.getId() && "NO_SHOW".equals(batch.target())));
     assertThrows(IllegalStateException.class, () -> move(open, "START"));
     assertEquals("CHECKIN_OPEN", lectures.detail(v.getId()).getStatus());
+    assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM business_status_log"
+        + " WHERE lecture_id=? AND to_status IN ('ATTENDED','NO_SHOW')", Integer.class, v.getId()));
     assertEquals(List.of("CHECKED_IN", "REGISTERED"), jdbc.queryForList(
         "SELECT status FROM lecture_registration WHERE lecture_id=? ORDER BY id", String.class, v.getId()));
     assertEquals(3, jdbc.queryForObject("SELECT COUNT(*) FROM participation_process_record p JOIN"

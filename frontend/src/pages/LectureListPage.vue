@@ -5,6 +5,7 @@ import {
   PanelsTopLeft,
   List,
   CalendarDays,
+  MapPin,
   Plus,
   Search,
   ArrowUpRight,
@@ -12,6 +13,8 @@ import {
   ChevronRight,
   RefreshCw,
 } from "lucide-vue-next";
+import BroadcastArt from "../components/BroadcastArt.vue";
+import { vLectureEntrance } from "../motion/lectureMotion.js";
 import LecturePoster from "../LecturePoster.vue";
 const {
   failure,
@@ -23,12 +26,9 @@ const {
   clearFilters,
   manager,
   openEditor,
-  totalCount,
-  activeCount,
   counts,
   spotlight,
   showSpotlight,
-  featureTitleLines,
   statusNames,
   date,
   time,
@@ -37,7 +37,6 @@ const {
   total,
   initialize,
   displayMode,
-  viewMode,
   query,
   filter,
   stages,
@@ -66,29 +65,31 @@ const activeFilters = computed(() =>
 </script>
 
 <template>
-  <div
-    class="page-heading lecture-heading"
+  <header
+    class="page-heading lecture-heading neo-heading"
     :class="{ 'student-heading': !manager }"
   >
     <div>
       <h1>
-        {{ manager ? "讲座工作台" : "发现下一场灵感" }}
+        {{ manager ? "讲座工作台" : "校园讲座公告板" }}
       </h1>
       <p>
         {{
           manager
-            ? "把每一场分享，安排妥当。"
-            : "探索校园里的知识现场，遇见不同领域的精彩。"
+            ? "从发布、签到到反馈，跟进每一场讲座。"
+            : "找一场感兴趣的讲座，记好时间，去现场听。"
         }}
       </p>
     </div>
+    <BroadcastArt />
     <div class="heading-actions">
-      <time class="today-label">{{ todayLabel }}</time
+      <span class="today-label"
+        ><CalendarDays :size="18" aria-hidden="true" />{{ todayLabel }}</span
       ><AppButton v-if="manager" variant="primary" @click="openEditor()">
         <Plus :size="18" />创建讲座
       </AppButton>
     </div>
-  </div>
+  </header>
 
   <div v-if="manager" class="task-links" aria-label="讲座待办">
     <button @click="filterToday" :aria-pressed="!!query.onDate">
@@ -116,29 +117,27 @@ const activeFilters = computed(() =>
   </div>
   <section
     v-if="!manager && spotlight && showSpotlight"
+    :key="spotlight.id"
     class="feature-lecture"
+    aria-label="精选讲座"
   >
     <div class="feature-copy">
-      <div class="feature-date">
-        <span
-          >{{ month(spotlight.startAt) }} / {{ day(spotlight.startAt) }}</span
-        ><span>{{ time(spotlight.startAt) }} 开始</span>
-      </div>
-      <h2 :aria-label="spotlight.title">
-        <span v-for="(line, index) in featureTitleLines" :key="index">{{
-          line
-        }}</span>
-      </h2>
       <div class="feature-meta">
+        <strong class="neo-feature-label">精选讲座</strong>
         <StatusBadge :status="spotlight.status" />
         <span>{{ spotlight.category }}</span>
       </div>
+      <h2>{{ spotlight.title }}</h2>
+      <p class="feature-speaker">{{ spotlight.speaker }}</p>
       <p class="feature-schedule">
-        {{ date(spotlight.startAt) }} {{ time(spotlight.startAt) }}<span>·</span
-        >{{ spotlight.venueName }}
+        <CalendarDays :size="17" aria-hidden="true" />
+        <time :datetime="spotlight.startAt"
+          >{{ date(spotlight.startAt) }} {{ time(spotlight.startAt) }}</time
+        >
+        <span>{{ spotlight.venueName }}</span>
       </p>
       <button class="feature-button" @click="openLecture(spotlight)">
-        {{ manager ? "进入讲座" : "了解讲座" }}<ArrowUpRight :size="18" />
+        查看讲座<ArrowUpRight :size="18" aria-hidden="true" />
       </button>
     </div>
     <LecturePoster
@@ -260,14 +259,16 @@ const activeFilters = computed(() =>
       </div>
       <select v-model="query.category" @change="search" aria-label="讲座分类">
         <option value="">全部分类</option>
-        <option v-for="c in categories">{{ c }}</option></select
+        <option v-for="c in categories" :key="c">{{ c }}</option></select
       ><AppButton variant="secondary">查询</AppButton>
     </form>
     <div v-if="activeFilters.length" class="query-summary">
       <span>当前筛选：{{ activeFilters.join(" · ") }}</span
       ><button class="text-button" @click="clearFilters">清除筛选</button>
     </div>
-    <div v-if="loading" class="empty">正在加载讲座…</div>
+    <div v-if="loading" class="collection-loading" role="status">
+      <span class="loading-indicator" aria-hidden="true"></span>正在加载讲座…
+    </div>
     <EmptyState
       v-else-if="failure && !lectures.length"
       title="暂时无法加载讲座"
@@ -296,6 +297,7 @@ const activeFilters = computed(() =>
       <article
         v-for="(l, index) in lectures"
         :key="l.id"
+        v-lecture-entrance
         class="lecture-card"
         :class="{ 'is-archived': ['CLOSED', 'CANCELLED'].includes(l.status) }"
       >
@@ -330,12 +332,15 @@ const activeFilters = computed(() =>
             {{ l.speaker }} <span>· {{ l.organizerName }}</span>
           </p>
           <div class="card-meta">
-            <span>{{
-              displayMode === "list"
-                ? time(l.startAt) + " 开始"
-                : date(l.startAt) + " " + time(l.startAt)
-            }}</span
-            ><span>{{ l.venueName }}</span>
+            <time :datetime="l.startAt"
+              ><CalendarDays :size="15" aria-hidden="true" />{{
+                displayMode === "list"
+                  ? time(l.startAt) + " 开始"
+                  : date(l.startAt) + " " + time(l.startAt)
+              }}</time
+            ><span
+              ><MapPin :size="15" aria-hidden="true" />{{ l.venueName }}</span
+            >
           </div>
           <div class="card-footer">
             <span>限 {{ l.capacity }} 人</span

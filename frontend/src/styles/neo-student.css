@@ -1,0 +1,456 @@
+/* 各角色共用的导航和表单延续讲座公告板的样式。 */
+.neo-workspace {
+  min-height: 100vh;
+}
+
+.neo-workspace .sidebar {
+  background: var(--neo-paper);
+  color: var(--neo-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.neo-workspace .sidebar .brand strong {
+  font: 800 27px / 1 var(--neo-title);
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.neo-workspace .sidebar .brand strong span {
+  margin-top: 4px;
+  color: var(--muted);
+  font:
+    500 10px / 1.2 Inter,
+    "Microsoft YaHei",
+    sans-serif;
+  letter-spacing: 0;
+  opacity: 1;
+}
+
+.neo-workspace .sidebar nav button {
+  color: var(--neo-ink);
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.neo-workspace .sidebar nav button:hover {
+  background: var(--neo-blue-tint);
+  color: var(--neo-ink);
+}
+
+.neo-workspace.app-shell .sidebar nav button.active {
+  border: var(--neo-line);
+  background: var(--neo-yellow);
+  color: var(--neo-ink);
+  box-shadow: 3px 3px 0 #000;
+}
+
+.neo-workspace .sidebar nav button.active::after {
+  content: none;
+}
+
+.neo-workspace .sidebar :is(.space-label, .user-mini, .user-mini small),
+.neo-workspace .topbar :is(.breadcrumb, .demo-label) {
+  color: var(--ink);
+}
+
+.neo-workspace :is(.sidebar, .page-profile) .avatar {
+  border: var(--neo-line);
+  border-radius: 0;
+  background: var(--neo-blue-tint);
+  color: var(--neo-ink);
+  font-family: var(--neo-mono);
+}
+
+.neo-workspace :is(.topbar, .sidebar, main) .icon-button {
+  width: 34px;
+  height: 34px;
+  border: var(--neo-line);
+  border-radius: 0;
+  background: var(--neo-white);
+  color: var(--neo-ink);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.neo-workspace .topbar .mobile-menu {
+  display: none;
+}
+
+.neo-workspace :is(.activity-summary, .activity-records, .feedback-surface),
+.neo-workspace .profile-grid > .panel {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(15px, 2.4vw, 26px);
+  border: var(--neo-line);
+  border-radius: 0;
+  background: var(--neo-white);
+  box-shadow: var(--neo-shadow);
+}
+
+.neo-workspace .activity-summary {
+  margin-bottom: 22px;
+}
+
+.neo-workspace
+  :is(
+    .activity-summary,
+    .activity-records,
+    .feedback-surface,
+    .profile-grid,
+    .registration-dialog
+  )
+  h2 {
+  margin: 0 0 15px;
+  color: var(--neo-ink);
+  font: 800 clamp(19px, 2.2vw, 26px) / 1.2 var(--neo-title);
+  letter-spacing: -0.025em;
+}
+
+.neo-workspace .activity-summary .totals {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.neo-workspace .totals > div {
+  padding: 9px 11px;
+  border: var(--neo-line);
+  background: var(--neo-white);
+}
+
+.neo-workspace .totals > div:first-child {
+  background: var(--neo-yellow);
+}
+.neo-workspace .totals > div:nth-child(3) {
+  background: var(--neo-blue-tint);
+}
+.neo-workspace .totals dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+.neo-workspace .totals dd {
+  margin: 2px 0 0;
+  font: 700 clamp(20px, 3.4vw, 37px) / 1.12 var(--neo-mono);
+}
+
+.neo-workspace .activity-next {
+  margin-top: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.neo-workspace :is(.activity-next, .activity-records td, .registration-dialog) a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.neo-workspace .activity-records .filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 17px;
+}
+
+.neo-workspace
+  :is(.activity-records .filter-bar, .feedback-surface, .profile-grid)
+  label {
+  display: grid;
+  justify-items: stretch;
+  align-items: start;
+  gap: 5px;
+  color: var(--neo-ink);
+  font-size: 13px;
+  font-weight: 650;
+  text-align: start;
+}
+
+.neo-workspace :is(.activity-records .filter-bar, .feedback-actions) label {
+  margin: 0;
+}
+
+.neo-workspace
+  :is(.activity-records, .feedback-surface, .profile-grid)
+  :is(input, select, textarea) {
+  min-height: 42px;
+  border: var(--neo-line);
+  border-radius: 0;
+  background: #fff;
+  color: var(--neo-ink);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.neo-workspace
+  :is(
+    .activity-records,
+    .activity-summary,
+    .feedback-module,
+    .profile-grid,
+    .registration-dialog
+  )
+  :is(.primary, .secondary),
+.neo-workspace .activity-records :is(.pagination button, td .text-button) {
+  min-height: 38px;
+  border: var(--neo-line);
+  border-radius: 0;
+  padding: 6px 11px;
+  background: var(--neo-white);
+  color: var(--neo-ink);
+  box-shadow: 3px 3px 0 #000;
+  font-weight: 700;
+}
+
+.neo-workspace :is(.feedback-module, .profile-grid) .primary,
+.neo-workspace .feedback-actions button[type="submit"] {
+  background: var(--neo-yellow);
+}
+
+.neo-workspace
+  :is(.primary, .secondary, .pagination button, td .text-button):hover:not(
+    :disabled
+  ) {
+  border-color: #000;
+  background: var(--neo-blue-tint);
+  color: var(--neo-ink);
+}
+
+.neo-workspace
+  :is(.primary, .secondary, .pagination button, td .text-button):active:not(
+    :disabled
+  ) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.neo-workspace .activity-records .table-scroll {
+  max-width: 100%;
+  border: var(--neo-line);
+  border-radius: 0;
+}
+
+.neo-workspace .activity-records :is(th, td) {
+  border-bottom-color: #000;
+  color: var(--neo-ink);
+}
+
+.neo-workspace .activity-records th {
+  background: var(--neo-blue-tint);
+}
+
+.neo-workspace .activity-state,
+.neo-workspace .profile-card .badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border: var(--neo-line);
+  border-radius: 0;
+  background: #eeeee8;
+  color: var(--neo-ink);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.neo-workspace .activity-state[data-state="REGISTERED"] {
+  background: #fff2a8;
+}
+.neo-workspace .activity-state[data-state="CHECKED_IN"] {
+  background: var(--neo-blue-tint);
+}
+.neo-workspace :is(.activity-state[data-state="ATTENDED"], .profile-card .badge) {
+  background: var(--neo-lime);
+}
+.neo-workspace .activity-state[data-state="NO_SHOW"] {
+  background: var(--neo-pink-tint);
+}
+
+.neo-workspace :is(.activity-records, .feedback-surface) .empty {
+  min-height: 114px;
+  justify-content: center;
+  margin-top: 15px;
+  padding: 17px;
+  border: var(--neo-line);
+  background: #f3f2eb;
+  color: var(--neo-ink);
+}
+
+.neo-workspace :is(.activity-records, .feedback-surface) .empty h2 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.neo-workspace .activity-records .pagination {
+  gap: 10px;
+  margin-top: 13px;
+  color: var(--muted);
+}
+
+.neo-workspace .feedback-module {
+  gap: 16px;
+}
+.neo-workspace .feedback-module .neo-heading {
+  margin: 0 0 6px;
+}
+.neo-workspace form.feedback-actions {
+  align-items: end;
+}
+.neo-workspace .feedback-list > li {
+  margin-top: 13px;
+  padding: 12px;
+  border: var(--neo-line);
+  background: #fff;
+}
+.neo-workspace .feedback-detail {
+  padding: 10px;
+  background: var(--neo-blue-tint);
+  border-top: var(--neo-line);
+}
+.neo-workspace :is(.error, .feedback-error) {
+  padding: 9px 12px;
+  border: var(--neo-line);
+  border-radius: 0;
+  background: var(--neo-pink-tint);
+  color: #791820;
+}
+
+.neo-workspace .profile-grid {
+  max-width: none;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.neo-workspace .profile-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  justify-items: start;
+  gap: 5px 13px;
+  padding: 12px;
+  border: var(--neo-line);
+  background: var(--neo-blue-tint);
+  text-align: start;
+}
+
+.neo-workspace .profile-card .avatar.large {
+  grid-row: span 2;
+  width: 51px;
+  height: 51px;
+  margin: 0;
+  background: var(--neo-yellow);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.neo-workspace .profile-card h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.neo-workspace .profile-grid dl {
+  gap: 12px 9px;
+  margin: 17px 0 0;
+  padding-top: 13px;
+  border-top: var(--neo-line);
+}
+
+.neo-workspace .profile-grid dt {
+  color: var(--muted);
+}
+.neo-workspace .profile-grid .panel > p {
+  margin-bottom: 12px;
+}
+.neo-workspace .profile-grid form {
+  max-width: 36rem;
+}
+.neo-workspace .profile-grid form label {
+  margin-bottom: 12px;
+}
+
+.neo-workspace .registration-dialog {
+  backdrop-filter: none;
+}
+.neo-workspace .registration-dialog .modal {
+  border: var(--neo-line);
+  border-radius: 0;
+  background: var(--neo-white);
+  color: var(--neo-ink);
+  box-shadow: var(--neo-shadow);
+  overflow-y: auto;
+}
+.neo-workspace .registration-dialog .modal-head {
+  border-bottom: var(--neo-line);
+  background: var(--neo-pink-tint);
+}
+.neo-workspace .registration-dialog .modal-head h2 {
+  margin: 0;
+}
+.neo-workspace .registration-dialog .modal-body {
+  overflow: visible;
+}
+
+@media (min-width: 701px) {
+  .neo-workspace.app-shell .sidebar {
+    gap: clamp(16px, 3vw, 42px);
+  }
+  .neo-workspace .sidebar .neo-mark {
+    width: 36px;
+    height: 36px;
+  }
+  .neo-workspace .sidebar .user-mini {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .neo-workspace .sidebar {
+    border-right: var(--neo-line);
+  }
+  .neo-workspace .sidebar:not(.expanded) {
+    visibility: hidden;
+  }
+  .neo-workspace .sidebar nav {
+    margin-top: 6px;
+  }
+  .neo-workspace .sidebar .user-mini {
+    border-top: var(--neo-line);
+  }
+  .neo-workspace .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: var(--neo-line);
+  }
+  .neo-workspace .topbar .mobile-menu {
+    display: inline-grid;
+  }
+  .neo-workspace .activity-summary .totals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .neo-workspace .activity-records .table-scroll table {
+    min-width: 0;
+  }
+  .neo-workspace .activity-records :is(th, td) {
+    padding: 6px 5px;
+    font-size: 12px;
+    white-space: normal;
+  }
+  .neo-workspace .activity-records :is(.activity-state, td .text-button) {
+    padding-inline: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .neo-workspace .profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 355px) {
+  .neo-workspace .activity-summary .totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .neo-workspace .topbar .demo-label {
+    display: none;
+  }
+}

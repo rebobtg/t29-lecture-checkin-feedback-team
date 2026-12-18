@@ -30,8 +30,19 @@ public interface RegistrationMapper extends BaseMapper<Registration> {
   @Select("SELECT * FROM lecture WHERE id=(SELECT lecture_id FROM lecture_registration WHERE id=#{id}) FOR UPDATE")
   Lecture lockLectureByRegistration(long id);
 
-  @Select("SELECT * FROM lecture_registration WHERE lecture_id=#{id} AND status IN ('REGISTERED','CHECKED_IN') ORDER BY id FOR UPDATE")
-  List<Registration> activeLocked(long id);
+  @Insert("""
+      INSERT INTO participation_process_record(registration_id,actor_id,action,remark,created_at)
+      SELECT id,#{actorId},#{action},#{remark},#{createdAt}
+      FROM lecture_registration WHERE lecture_id=#{lectureId} AND status=#{previous}
+      """)
+  int recordBatch(RegistrationBatch batch);
+
+  @Update("""
+      UPDATE lecture_registration
+      SET status=#{target}, eligible_at_cutoff=#{eligible}, version=version+1
+      WHERE lecture_id=#{lectureId} AND status=#{previous}
+      """)
+  int transitionBatch(RegistrationBatch batch);
 
   @Select(VIEW + " WHERE r.id=#{id}")
   RegistrationView detail(long id);

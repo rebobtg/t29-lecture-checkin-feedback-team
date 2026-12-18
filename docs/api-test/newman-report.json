@@ -1,0 +1,1315 @@
+{
+  "runner": "Newman 6.2.1",
+  "started": "2026-12-17T12:55:52.333Z",
+  "finished": "2026-12-17T12:56:54.630Z",
+  "operations": 40,
+  "missing": [],
+  "requests": {
+    "total": 71,
+    "pending": 0,
+    "failed": 0
+  },
+  "assertions": {
+    "total": 182,
+    "pending": 0,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "name": "01 · 健康检查",
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "健康检查",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "02 · 匿名读取讲座被拒绝",
+      "method": "GET",
+      "path": "/api/lectures",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "业务码 40100",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "03 · 登录管理员",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "登录管理员",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "04 · 登录主办方",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "登录主办方",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "05 · 登录其他主办方",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "登录其他主办方",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "06 · 登录学生甲",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "登录学生甲",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "07 · 登录学生丙",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "登录学生丙",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "08 · 登录学生乙",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "登录学生乙",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "09 · 学生查看本人信息",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "学生查看本人信息",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "10 · 学生无权查询用户",
+      "method": "GET",
+      "path": "/api/users",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "业务码 40300",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "11 · 学生注册",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "学生注册",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "12 · 重复注册被拒绝",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码 40900",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "13 · 管理员查询新用户",
+      "method": "GET",
+      "path": "/api/users",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "管理员查询新用户",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "14 · 登录新增学生",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "登录新增学生",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "15 · 修改本人密码",
+      "method": "PUT",
+      "path": "/api/auth/password",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "16 · 旧令牌失效",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "业务码 40100",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "17 · 管理员停用新增账号",
+      "method": "PATCH",
+      "path": "/api/users/16",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "18 · 场地容量不能为小数",
+      "method": "POST",
+      "path": "/api/venues",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "业务码 40000",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "19 · 新增场地",
+      "method": "POST",
+      "path": "/api/venues",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "新增场地",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "20 · 调整空闲场地容量",
+      "method": "PUT",
+      "path": "/api/venues/11",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "调整空闲场地容量",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "21 · 查看场地",
+      "method": "GET",
+      "path": "/api/venues",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "查看场地",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "22 · 新建讲座草稿",
+      "method": "POST",
+      "path": "/api/lectures",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "新建讲座草稿",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "23 · 学生不可见草稿",
+      "method": "GET",
+      "path": "/api/lectures/13",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "业务码 40400",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "24 · 学生不能报名草稿",
+      "method": "POST",
+      "path": "/api/lectures/13/registrations",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "业务码 40400",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "25 · 草稿不能直接签到",
+      "method": "POST",
+      "path": "/api/lectures/13/checkins",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "业务码 40400",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "26 · 修改草稿",
+      "method": "PUT",
+      "path": "/api/lectures/13",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "修改草稿",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "27 · 拒绝跳过报名直接开讲",
+      "method": "POST",
+      "path": "/api/lectures/13/transitions",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码 40900",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "28 · 发布讲座",
+      "method": "POST",
+      "path": "/api/lectures/13/transitions",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "发布讲座",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "29 · 按状态和标题分页查询",
+      "method": "GET",
+      "path": "/api/lectures",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "按状态和标题分页查询",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "30 · 读取讲座详情",
+      "method": "GET",
+      "path": "/api/lectures/13",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "读取讲座详情",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "31 · 其他主办方不可读取",
+      "method": "GET",
+      "path": "/api/lectures/13",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "业务码 40300",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "32 · 查看阶段概览",
+      "method": "GET",
+      "path": "/api/lectures/overview",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "33 · 甲报名",
+      "method": "POST",
+      "path": "/api/lectures/13/registrations",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "甲报名",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "34 · 拒绝重复报名",
+      "method": "POST",
+      "path": "/api/lectures/13/registrations",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码 40900",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "35 · 乙不可查看甲的报名",
+      "method": "GET",
+      "path": "/api/registrations/16",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "业务码 40300",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "36 · 乙不可取消甲的报名",
+      "method": "POST",
+      "path": "/api/registrations/16/cancellations",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "业务码 40300",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "37 · 甲取消报名",
+      "method": "POST",
+      "path": "/api/registrations/my/16/cancel",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "甲取消报名",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "38 · 甲重新报名复用编号",
+      "method": "POST",
+      "path": "/api/lectures/13/registrations",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "甲重新报名复用编号",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "39 · 乙报名占用第二个名额",
+      "method": "POST",
+      "path": "/api/lectures/13/registrations",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "40 · 学生丙满员被拒绝",
+      "method": "POST",
+      "path": "/api/lectures/13/registrations",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码 40900",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "41 · 甲的参与概览",
+      "method": "GET",
+      "path": "/api/me/registrations/overview",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "42 · 甲的报名分页",
+      "method": "GET",
+      "path": "/api/me/registrations",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "甲的报名分页",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "43 · 其他主办方名单隔离",
+      "method": "GET",
+      "path": "/api/lectures/13/registrations",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "业务码 40300",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "44 · 主办方查询有效报名",
+      "method": "GET",
+      "path": "/api/lectures/13/registrations",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "主办方查询有效报名",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "45 · 拒绝提前签到",
+      "method": "POST",
+      "path": "/api/lectures/13/checkins",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码 40900",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "46 · 按时开放签到",
+      "method": "POST",
+      "path": "/api/lectures/13/transitions",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "按时开放签到",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "47 · 学生甲签到",
+      "method": "POST",
+      "path": "/api/registrations/16/checkins",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "学生甲签到",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "48 · 切换入口不能重复签到",
+      "method": "POST",
+      "path": "/api/lectures/13/checkins",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码 40900",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "49 · 讲座开讲",
+      "method": "POST",
+      "path": "/api/lectures/13/transitions",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "讲座开讲",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "50 · 学生甲到场",
+      "method": "GET",
+      "path": "/api/registrations/16",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "学生甲到场",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "51 · 甲的五条处理记录",
+      "method": "GET",
+      "path": "/api/registrations/16/process-records",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "甲的五条处理记录",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "52 · 核对签到名单",
+      "method": "GET",
+      "path": "/api/lectures/13/checkins",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "核对签到名单",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "53 · 核对缺席名单",
+      "method": "GET",
+      "path": "/api/lectures/13/absences",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "核对缺席名单",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "54 · 结束授课开放反馈",
+      "method": "POST",
+      "path": "/api/lectures/13/transitions",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "结束授课开放反馈",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "55 · 本人待评价场次",
+      "method": "GET",
+      "path": "/api/feedbacks/pending",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "本人待评价场次",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "56 · 缺席学生无评价资格",
+      "method": "POST",
+      "path": "/api/feedbacks",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "业务码 40300",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "57 · 学生甲提交五星评价",
+      "method": "POST",
+      "path": "/api/feedbacks",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "学生甲提交五星评价",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "58 · 拒绝重复提交",
+      "method": "POST",
+      "path": "/api/feedbacks",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码 40900",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "59 · 乙不能读甲的反馈",
+      "method": "GET",
+      "path": "/api/feedbacks/11",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "业务码 40300",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "60 · 学生甲查看本人反馈",
+      "method": "GET",
+      "path": "/api/feedbacks/my",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "61 · 可管理的讲座",
+      "method": "GET",
+      "path": "/api/lectures/manageable",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "62 · 其他主办方不能回复",
+      "method": "POST",
+      "path": "/api/feedbacks/11/reply",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "业务码 40300",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "63 · 所属主办方回复",
+      "method": "POST",
+      "path": "/api/feedbacks/11/reply",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "64 · 甲查看反馈与回复",
+      "method": "GET",
+      "path": "/api/feedbacks/11",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "甲查看反馈与回复",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "65 · 按回复状态筛选",
+      "method": "GET",
+      "path": "/api/lectures/13/feedbacks",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "按回复状态筛选",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "66 · 核对到场率和反馈率",
+      "method": "GET",
+      "path": "/api/statistics/lectures/13",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "核对到场率和反馈率",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "67 · 主办方统计分页",
+      "method": "GET",
+      "path": "/api/statistics/my-lectures",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "68 · 全平台汇总",
+      "method": "GET",
+      "path": "/api/statistics/overview",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "69 · 管理员每日趋势",
+      "method": "GET",
+      "path": "/api/statistics/trend",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "管理员每日趋势",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "70 · 关闭讲座",
+      "method": "POST",
+      "path": "/api/lectures/13/transitions",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "关闭讲座",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "71 · 核对六次讲座状态和五次甲的变更",
+      "method": "GET",
+      "path": "/api/lectures/13/status-logs",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 0",
+          "passed": true
+        },
+        {
+          "name": "核对六次讲座状态和五次甲的变更",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

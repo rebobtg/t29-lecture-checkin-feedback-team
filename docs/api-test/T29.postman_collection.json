@@ -1,0 +1,3853 @@
+{
+  "item": [
+    {
+      "id": "f2232815-7606-492c-ab59-f646d89a0c88",
+      "name": "01 认证与账号管理",
+      "item": [
+        {
+          "id": "f4f72ff8-6f5a-4c74-9140-d60a9ff61fa8",
+          "name": "01 · 健康检查",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "health"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "4a9f6cb5-d967-4ca1-97b6-86c97083d377",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('run', Date.now().toString(36));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "254ec75c-90b9-4bf3-a8ab-944c49487c38",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('健康检查', () => {",
+                  "  pm.expect(d.status).to.equal(\"UP\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "a1391bf8-e324-47f6-825e-5aad9a33c08c",
+          "name": "02 · 匿名读取讲座被拒绝",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "ffe586f1-cbc3-475d-a2c5-39d68593f915",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40100', () => pm.expect(result.code).to.equal(40100));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "6c00beed-31b8-45d8-a0cb-e5a4b6aba765",
+          "name": "03 · 登录管理员",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin_demo\",\n  \"password\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "069673a7-85e9-410a-b6e1-606d3ffb0c16",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('登录管理员', () => {",
+                  "  pm.expect(d.user.role).to.equal(\"ADMIN\");",
+                  "  pm.expect(d.token).to.be.a('string').and.not.empty;",
+                  "  pm.variables.set('admin', d.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b9c72a38-2e9e-47f1-9091-54d2d3913ec8",
+          "name": "04 · 登录主办方",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"organizer_demo\",\n  \"password\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "40625b09-041d-4f33-8d81-97b71b5c1225",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('登录主办方', () => {",
+                  "  pm.expect(d.user.role).to.equal(\"ORGANIZER\");",
+                  "  pm.expect(d.token).to.be.a('string').and.not.empty;",
+                  "  pm.variables.set('owner', d.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0bac0982-f52c-492b-96bd-1600fcf5505e",
+          "name": "05 · 登录其他主办方",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"organizer_b\",\n  \"password\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "2d5e7ff0-1a43-463e-8f3d-b6d68b3e56c6",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('登录其他主办方', () => {",
+                  "  pm.expect(d.user.role).to.equal(\"ORGANIZER\");",
+                  "  pm.expect(d.token).to.be.a('string').and.not.empty;",
+                  "  pm.variables.set('other', d.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "7c2cb7ac-c5b2-4ce9-8ec9-8f4eb5c204bd",
+          "name": "06 · 登录学生甲",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"student_01\",\n  \"password\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "c35297ea-5fdb-4ef6-b44a-f2f86c8b9172",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('登录学生甲', () => {",
+                  "  pm.expect(d.user.role).to.equal(\"STUDENT\");",
+                  "  pm.expect(d.token).to.be.a('string').and.not.empty;",
+                  "  pm.variables.set('a', d.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d06ef886-5020-4666-b674-a0ab8cc32fe1",
+          "name": "07 · 登录学生丙",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"student_03\",\n  \"password\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "99525dfe-4515-4a16-b320-fd9a51340537",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('登录学生丙', () => {",
+                  "  pm.expect(d.user.role).to.equal(\"STUDENT\");",
+                  "  pm.expect(d.token).to.be.a('string').and.not.empty;",
+                  "  pm.variables.set('third', d.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "725a36cb-8c93-437a-b6d7-786baf3b08e4",
+          "name": "08 · 登录学生乙",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"student_02\",\n  \"password\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b47e365a-3965-413f-ac77-b75c573bcbed",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('登录学生乙', () => {",
+                  "  pm.expect(d.user.role).to.equal(\"STUDENT\");",
+                  "  pm.expect(d.token).to.be.a('string').and.not.empty;",
+                  "  pm.variables.set('b', d.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "9fe592ba-22fa-49b8-ad2c-0730ef0b407d",
+          "name": "09 · 学生查看本人信息",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "257d9f57-6c5b-4a0c-bf21-b5547219f4a9",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('学生查看本人信息', () => {",
+                  "  pm.expect(d.username).to.equal(\"student_01\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "9861567b-8d87-48d7-98db-923de4fe0815",
+          "name": "10 · 学生无权查询用户",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "users"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "16d1d461-a3e2-4475-ae4f-f638e0330c4c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40300', () => pm.expect(result.code).to.equal(40300));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "51b49a28-0904-40a3-a9ff-ed240f70a6b5",
+          "name": "11 · 学生注册",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"mock_{{run}}\",\n  \"displayName\": \"教学模拟用户\",\n  \"password\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "85815b68-baac-4f2a-93e0-bab6f5e0eb29",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('学生注册', () => {",
+                  "  pm.expect(d.role).to.equal(\"STUDENT\");",
+                  "  pm.expect(d.id).to.be.above(0);",
+                  "  pm.variables.set('uid', d.id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "92c18a2e-3de7-4181-a8ce-186dab402e2b",
+          "name": "12 · 重复注册被拒绝",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"mock_{{run}}\",\n  \"displayName\": \"教学模拟用户\",\n  \"password\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "82039c3c-07e8-4775-96bf-e6cb0bf4f36b",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40900', () => pm.expect(result.code).to.equal(40900));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "4b3f32d2-3936-43f8-9c0c-fa2e2cdc8f45",
+          "name": "13 · 管理员查询新用户",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "users"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "key": "keyword",
+                  "value": "mock_{{run}}"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a54023c3-3cba-4b6d-9861-13b7af8bd8f8",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('管理员查询新用户', () => {",
+                  "  pm.expect(d.total).to.equal(1);",
+                  "  pm.expect(d.records[0]).not.to.have.property('passwordHash');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "819973d5-29f8-42f7-8039-5b646d378355",
+          "name": "14 · 登录新增学生",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"mock_{{run}}\",\n  \"password\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "df0b7ea2-387b-444c-abfc-90f449c6a24f",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('登录新增学生', () => {",
+                  "  pm.expect(d.user.role).to.equal(\"STUDENT\");",
+                  "  pm.expect(d.token).to.be.a('string').and.not.empty;",
+                  "  pm.variables.set('c', d.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "584db50c-0909-4a05-9177-1d036e622795",
+          "name": "15 · 修改本人密码",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "password"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{c}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"oldPassword\": \"{{demoPassword}}\",\n  \"newPassword\": \"New_{{run}}_8\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "4bacc290-1723-4567-8eaf-c774add453da",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0390e82b-1754-45bd-aa10-8c83ad2bbbaa",
+          "name": "16 · 旧令牌失效",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{c}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "c0fdb993-4e18-410e-a4d3-84e18ac323cf",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40100', () => pm.expect(result.code).to.equal(40100));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0e4e0829-853d-47e1-8e21-2ad262702ae7",
+          "name": "17 · 管理员停用新增账号",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "users",
+                "{{uid}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"STUDENT\",\n  \"enabled\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "52d611d2-99b8-4ae3-8441-c04f87ceb063",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "6dd3abb8-cc2a-401c-8374-b8068d1e57dd",
+      "name": "02 场地、草稿与发布",
+      "item": [
+        {
+          "id": "5104876b-a2f7-40d9-add7-0893c567ef43",
+          "name": "18 · 场地容量不能为小数",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "venues"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"模拟报告厅{{run}}\",\n  \"location\": \"教学测试校区\",\n  \"capacity\": 10.9,\n  \"enabled\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "92bba7dd-f29c-4dad-80e3-1ea9f1548e2c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40000', () => pm.expect(result.code).to.equal(40000));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1465949f-9250-4476-8062-54859992f373",
+          "name": "19 · 新增场地",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "venues"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"模拟报告厅{{run}}\",\n  \"location\": \"教学测试校区\",\n  \"capacity\": 40,\n  \"enabled\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "6ce58677-8b4a-442f-94dc-c11ea2db0a6a",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('新增场地', () => {",
+                  "  pm.expect(d.id).to.be.above(0);",
+                  "  pm.variables.set('venueId', d.id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "dd87ed5b-7dfe-4339-a8aa-47fb890a8225",
+          "name": "20 · 调整空闲场地容量",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "venues",
+                "{{venueId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"模拟报告厅{{run}}\",\n  \"location\": \"教学测试校区\",\n  \"capacity\": 50,\n  \"enabled\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "ed0569d2-1e72-49b7-ab79-57ed5b526c72",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('调整空闲场地容量', () => {",
+                  "  pm.expect(d.capacity).to.equal(50);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1d64c947-d86d-4a82-bce1-6cb5518f2d6c",
+          "name": "21 · 查看场地",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "venues"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "7380c66a-dff2-449d-b8d4-e23d6f0732cf",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('查看场地', () => {",
+                  "  pm.expect(d.some(v => v.id === pm.variables.get('venueId'))).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b282bce5-6c28-4d2e-a217-6d27ab4d3e4a",
+          "name": "22 · 新建讲座草稿",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"讲座验收{{run}}\",\n  \"speaker\": \"模拟讲者\",\n  \"summary\": \"教学场景，仅用于本地验证\",\n  \"category\": \"学术研究\",\n  \"venueId\": {{venueId}},\n  \"capacity\": 2,\n  \"registrationDeadline\": \"{{openTime}}\",\n  \"checkinOpenAt\": \"{{openTime}}\",\n  \"startAt\": \"{{startTime}}\",\n  \"endAt\": \"{{endTime}}\",\n  \"feedbackDeadline\": \"{{closeTime}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "9dcdd489-fbf5-42c7-b999-2dd3129eacb4",
+                "type": "text/javascript",
+                "exec": [
+                  "const base = Math.floor(Date.now()/1000)*1000;",
+                  "const iso = ms => new Date(ms + 8*3600000).toISOString().slice(0,19);",
+                  "pm.variables.set('beginDay', iso(base).slice(0,10));",
+                  "pm.variables.set('lastDay', iso(base+60000).slice(0,10));",
+                  "pm.variables.set('openMs', base+16000);",
+                  "pm.variables.set('openTime', iso(base+16000));",
+                  "pm.variables.set('startMs', base+31000);",
+                  "pm.variables.set('startTime', iso(base+31000));",
+                  "pm.variables.set('endMs', base+39000);",
+                  "pm.variables.set('endTime', iso(base+39000));",
+                  "pm.variables.set('closeMs', base+58000);",
+                  "pm.variables.set('closeTime', iso(base+58000));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "b7d7d4da-636c-4a75-a9ca-ed2f37a8ca7b",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('新建讲座草稿', () => {",
+                  "  pm.expect(d.id).to.be.above(0);",
+                  "  pm.variables.set('lid', d.id);",
+                  "  pm.variables.set('version', d.version);",
+                  "  pm.expect(d.status).to.equal(\"DRAFT\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c3aa58f0-0cf6-4dae-9ca3-f1f5ada59868",
+          "name": "23 · 学生不可见草稿",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a1fcfc57-f8d6-4ecf-a1ea-28f36c91f8c0",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40400', () => pm.expect(result.code).to.equal(40400));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ca965cb4-a658-4f0c-87c2-cfe225a1eeb5",
+          "name": "24 · 学生不能报名草稿",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "registrations"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "POST"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "598e1df2-95dd-4ed9-85a8-5f9bbe24f042",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40400', () => pm.expect(result.code).to.equal(40400));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "cf560a55-520b-45c8-a2c8-ca4bd5915259",
+          "name": "25 · 草稿不能直接签到",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "checkins"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "POST"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "87eddd32-0822-4963-9429-64a31e1a1929",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40400', () => pm.expect(result.code).to.equal(40400));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "076fa4d1-fc7a-46aa-8497-f6d4185e7305",
+          "name": "26 · 修改草稿",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"讲座验收{{run}}\",\n  \"speaker\": \"模拟讲者\",\n  \"summary\": \"教学场景，仅用于本地验证\",\n  \"category\": \"学术研究\",\n  \"venueId\": {{venueId}},\n  \"capacity\": 2,\n  \"registrationDeadline\": \"{{openTime}}\",\n  \"checkinOpenAt\": \"{{openTime}}\",\n  \"startAt\": \"{{startTime}}\",\n  \"endAt\": \"{{endTime}}\",\n  \"feedbackDeadline\": \"{{closeTime}}\",\n  \"version\": {{version}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "bfeb518a-bddf-4569-953d-03d6bcb15660",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('修改草稿', () => {",
+                  "  pm.variables.set('version', d.version);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b9a311c8-b703-4250-84a7-833882233127",
+          "name": "27 · 拒绝跳过报名直接开讲",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "transitions"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"START\",\n  \"version\": {{version}},\n  \"remark\": \"模拟操作 拒绝跳过报名直接开讲\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "e2b6a259-4969-449e-a024-826471feb24b",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40900', () => pm.expect(result.code).to.equal(40900));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1a5d27fa-3a14-4e5b-abbf-ac135888d909",
+          "name": "28 · 发布讲座",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "transitions"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"PUBLISH\",\n  \"version\": {{version}},\n  \"remark\": \"模拟操作 发布讲座\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "91e2ddce-04ae-4478-b65e-7bc73ef75fc1",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('发布讲座', () => {",
+                  "  pm.expect(d.status).to.equal(\"REG_OPEN\");",
+                  "  pm.variables.set('version', d.version);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "a237d5ad-ad4f-4ecc-a1e7-57972d25af63",
+          "name": "29 · 按状态和标题分页查询",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "REG_OPEN"
+                },
+                {
+                  "key": "keyword",
+                  "value": "{{run}}"
+                },
+                {
+                  "key": "size",
+                  "value": "1"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "2cc37ddb-f9ef-4488-81c0-b6654d9f1b76",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('按状态和标题分页查询', () => {",
+                  "  pm.expect(d.total).to.equal(1);",
+                  "  pm.expect(d.records[0].id).to.equal(pm.variables.get('lid'));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "e1fb5624-adb3-4ecb-8aa2-97186c3af137",
+          "name": "30 · 读取讲座详情",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "1373207d-421c-4829-9031-253c7f5bc04b",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('读取讲座详情', () => {",
+                  "  pm.expect(d.status).to.equal(\"REG_OPEN\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "11ce5c8e-6c7c-4fdf-8e7c-41df1df6b17f",
+          "name": "31 · 其他主办方不可读取",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{other}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "ad2722f4-44f9-43ba-b8fe-dc94e8d57d6b",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40300', () => pm.expect(result.code).to.equal(40300));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b93d79b2-240c-4b67-a4f1-da9e212a6405",
+          "name": "32 · 查看阶段概览",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "overview"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "68089cc0-c77c-4efe-b8e0-fc1a324c5dca",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "b93fafba-477f-470c-b9cb-383852b90725",
+      "name": "03 报名、取消、满员与越权",
+      "item": [
+        {
+          "id": "a6943d5c-cc44-45ad-970a-7c2cb4e28624",
+          "name": "33 · 甲报名",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "registrations"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "POST"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "244e247f-12d3-4908-85c0-ee0f841b7645",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('甲报名', () => {",
+                  "  pm.expect(d.id).to.be.above(0);",
+                  "  pm.variables.set('rid', d.id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "8f2aea52-6b96-4cd3-b118-55e343d7e733",
+          "name": "34 · 拒绝重复报名",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "registrations"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "POST"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "ac6692f6-5e19-4284-8144-76c60e5404eb",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40900', () => pm.expect(result.code).to.equal(40900));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b49b7f07-9644-4fdf-aa71-153ae917f4b4",
+          "name": "35 · 乙不可查看甲的报名",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "registrations",
+                "{{rid}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "4dccbd4c-2664-45c6-bbfb-e65966038b94",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40300', () => pm.expect(result.code).to.equal(40300));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "72318040-3640-46cc-8413-ab16d92bae00",
+          "name": "36 · 乙不可取消甲的报名",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "registrations",
+                "{{rid}}",
+                "cancellations"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b}}"
+              }
+            ],
+            "method": "POST"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "fac82bf4-a338-4522-93d7-3cc6ffb39ca3",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40300', () => pm.expect(result.code).to.equal(40300));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "2e869f22-aa82-494a-81ef-70955e9f5b5f",
+          "name": "37 · 甲取消报名",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "registrations",
+                "my",
+                "{{rid}}",
+                "cancel"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "POST"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "635122b5-d59e-4eac-87e6-01203c8bdc70",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('甲取消报名', () => {",
+                  "  pm.expect(d.status).to.equal(\"CANCELLED\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "3395ff4a-5b82-4247-9bf8-c0de68268495",
+          "name": "38 · 甲重新报名复用编号",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "registrations"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "POST"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "5d584037-ab05-40c7-8638-a949505b0140",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('甲重新报名复用编号', () => {",
+                  "  pm.expect(d.id).to.equal(pm.variables.get('rid'));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "50fac857-1b45-4285-bcf7-2c0be1ae7334",
+          "name": "39 · 乙报名占用第二个名额",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "registrations"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b}}"
+              }
+            ],
+            "method": "POST"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "91e7cb6b-fb26-4276-87c0-b3cb938603cc",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "a8c9ec02-1179-4585-bf91-2c35420f8b2a",
+          "name": "40 · 学生丙满员被拒绝",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "registrations"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{third}}"
+              }
+            ],
+            "method": "POST"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f2763f4d-ad67-4df5-9f35-8ce52fa6bf93",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40900', () => pm.expect(result.code).to.equal(40900));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "5270eae3-db48-4e0e-b76d-cf45afed3d83",
+          "name": "41 · 甲的参与概览",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "me",
+                "registrations",
+                "overview"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "7fa26eca-0f21-4c36-a056-abb14b51afbd",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "40b7c8ae-d528-42ff-8438-e361b687c3c7",
+          "name": "42 · 甲的报名分页",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "me",
+                "registrations"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "key": "lectureId",
+                  "value": "{{lid}}"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f469aa08-9131-4636-8424-f8b52798c738",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('甲的报名分页', () => {",
+                  "  pm.expect(d.total).to.equal(1);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "4473745c-3af1-49f1-980a-46861553eba8",
+          "name": "43 · 其他主办方名单隔离",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "registrations"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{other}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "85992238-af4a-48fe-92a4-3567dcf9c5f8",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40300', () => pm.expect(result.code).to.equal(40300));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "73f3d906-3e8e-423a-9060-d362e43b1011",
+          "name": "44 · 主办方查询有效报名",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "registrations"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "9086f090-781f-43fe-8a1e-26c3f4d04ea9",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('主办方查询有效报名', () => {",
+                  "  pm.expect(d.total).to.equal(2);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "df1cfc44-4b58-4edf-ae1f-47112a0dbf12",
+          "name": "45 · 拒绝提前签到",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "checkins"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "POST"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "4e33928a-f82a-4ecf-b44c-b8031f4c9b75",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40900', () => pm.expect(result.code).to.equal(40900));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "cec5f0e6-454b-4054-aa1f-9082c4ff1adc",
+      "name": "04 签到、到场与缺席",
+      "item": [
+        {
+          "id": "be1a1e37-445f-4205-8a9c-dfa5db7a5c42",
+          "name": "46 · 按时开放签到",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "transitions"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"OPEN_CHECKIN\",\n  \"version\": {{version}},\n  \"remark\": \"模拟操作 按时开放签到\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "a183dac1-6f6c-4e54-beb1-00f167f00076",
+                "type": "text/javascript",
+                "exec": [
+                  "const delay = Math.max(0, Number(pm.variables.get('openMs'))+450-Date.now());",
+                  "setTimeout(() => {}, delay);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "f528b173-5850-42bd-88a7-92123a988cdd",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('按时开放签到', () => {",
+                  "  pm.expect(d.status).to.equal(\"CHECKIN_OPEN\");",
+                  "  pm.variables.set('version', d.version);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "4631faeb-4caf-4ba3-9436-d92b0cfbf150",
+          "name": "47 · 学生甲签到",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "registrations",
+                "{{rid}}",
+                "checkins"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "POST"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a390cb82-752e-4c00-88a2-051ce0b64ae0",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('学生甲签到', () => {",
+                  "  pm.expect(d.status).to.equal(\"CHECKED_IN\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "e8db20e7-c6bd-421c-823e-1be0e5e6952a",
+          "name": "48 · 切换入口不能重复签到",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "checkins"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "POST"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "104eefc8-629c-49dc-8e71-56f8ca230934",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40900', () => pm.expect(result.code).to.equal(40900));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "25ecbdc4-0da9-4e1e-8255-37aeb963ed63",
+          "name": "49 · 讲座开讲",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "transitions"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"START\",\n  \"version\": {{version}},\n  \"remark\": \"模拟操作 讲座开讲\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "5fdf4d5d-91d0-414d-9dde-dcc055fac82f",
+                "type": "text/javascript",
+                "exec": [
+                  "const delay = Math.max(0, Number(pm.variables.get('startMs'))+450-Date.now());",
+                  "setTimeout(() => {}, delay);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "2016c9d2-5bc1-4d8e-8586-998c76e9097e",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('讲座开讲', () => {",
+                  "  pm.expect(d.status).to.equal(\"IN_PROGRESS\");",
+                  "  pm.variables.set('version', d.version);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "4e7f0391-1e10-4e9b-bab8-7e47a83177ff",
+          "name": "50 · 学生甲到场",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "registrations",
+                "{{rid}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "c4e5ac44-63e4-4cce-87a1-37a954132a6f",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('学生甲到场', () => {",
+                  "  pm.expect(d.status).to.equal(\"ATTENDED\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "87864b7e-b56f-4e92-a2e3-00cba73d3173",
+          "name": "51 · 甲的五条处理记录",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "registrations",
+                "{{rid}}",
+                "process-records"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "5ce091d2-fda2-42ea-be4b-fd9633cce6a4",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('甲的五条处理记录', () => {",
+                  "  pm.expect(d.map(x => x.action)).to.eql(['REGISTER','CANCEL','RE_REGISTER','CHECK_IN','ATTEND']);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c2d23fbb-1954-4d20-a7cf-db195985fec6",
+          "name": "52 · 核对签到名单",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "checkins"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "36d05df9-a8ac-4469-9e8b-0f68793d015b",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('核对签到名单', () => {",
+                  "  pm.expect(d.total).to.equal(1);",
+                  "  pm.expect(d.records[0].status).to.equal(\"ATTENDED\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "252d6a3d-c53d-4a2c-9d42-05d39d732ac1",
+          "name": "53 · 核对缺席名单",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "absences"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "abdfa71e-cf74-4f90-90bb-287f70a76d91",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('核对缺席名单', () => {",
+                  "  pm.expect(d.total).to.equal(1);",
+                  "  pm.expect(d.records[0].status).to.equal(\"NO_SHOW\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "e23492b2-74b2-4d48-9fcd-63cb4515b63a",
+          "name": "54 · 结束授课开放反馈",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "transitions"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"FINISH\",\n  \"version\": {{version}},\n  \"remark\": \"模拟操作 结束授课开放反馈\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "e5b32e78-80e7-4776-9bef-02edc9161ca1",
+                "type": "text/javascript",
+                "exec": [
+                  "const delay = Math.max(0, Number(pm.variables.get('endMs'))+450-Date.now());",
+                  "setTimeout(() => {}, delay);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "431a9321-e986-4d48-90cf-cb89c1b91e77",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('结束授课开放反馈', () => {",
+                  "  pm.expect(d.status).to.equal(\"FEEDBACK_OPEN\");",
+                  "  pm.variables.set('version', d.version);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "f660c75a-3ab4-4b0d-a128-6c18740b404c",
+      "name": "05 反馈、回复、统计与关闭",
+      "item": [
+        {
+          "id": "8b03f60c-8192-4d8c-b624-33192c8e7ba2",
+          "name": "55 · 本人待评价场次",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "feedbacks",
+                "pending"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "caf5c20c-126d-4f78-b8ab-eb298784d24b",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('本人待评价场次', () => {",
+                  "  pm.expect(d.some(x => x.lectureId === pm.variables.get('lid'))).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "db90bc9a-6324-444d-b556-8f7808e7c00c",
+          "name": "56 · 缺席学生无评价资格",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "feedbacks"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lectureId\": {{lid}},\n  \"rating\": 5,\n  \"content\": \"模拟反馈，讲解清晰\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "00a67283-4670-4fbc-973b-70c9d50ff21f",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40300', () => pm.expect(result.code).to.equal(40300));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "5e889c34-bf98-4290-acd4-52fc5efa3435",
+          "name": "57 · 学生甲提交五星评价",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "feedbacks"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lectureId\": {{lid}},\n  \"rating\": 5,\n  \"content\": \"模拟反馈，讲解清晰\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "238b47c1-63ec-451c-ad99-b30a2da82bab",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('学生甲提交五星评价', () => {",
+                  "  pm.expect(d.feedbackId).to.be.above(0);",
+                  "  pm.variables.set('fid', d.feedbackId);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "85ce28dc-7e46-46ec-9ec1-180bb0999f23",
+          "name": "58 · 拒绝重复提交",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "feedbacks"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lectureId\": {{lid}},\n  \"rating\": 5,\n  \"content\": \"模拟反馈，讲解清晰\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b98b469c-c6cb-495d-8d39-e8b626ef8598",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40900', () => pm.expect(result.code).to.equal(40900));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "3352e877-9185-4041-a1bd-cc23d4ff1784",
+          "name": "59 · 乙不能读甲的反馈",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "feedbacks",
+                "{{fid}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "58f99a92-2417-431d-815a-4db25706203a",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40300', () => pm.expect(result.code).to.equal(40300));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b0415ef0-0b96-480f-b0cb-cae871c00cb2",
+          "name": "60 · 学生甲查看本人反馈",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "feedbacks",
+                "my"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "ec157955-f3d1-4699-b4f3-94edb1f92dc1",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "5bd7a3eb-cbb6-42e6-b7be-47fff87563b5",
+          "name": "61 · 可管理的讲座",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "manageable"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "fa322dab-bc42-4f6a-8fa7-84cd1bb227a0",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c0ba65e5-55d0-4a7b-b603-c7d7c0ebb3b9",
+          "name": "62 · 其他主办方不能回复",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "feedbacks",
+                "{{fid}}",
+                "reply"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{other}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"模拟越权\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "0ed06cef-e475-40ba-b8b5-711cb58ab2ea",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 40300', () => pm.expect(result.code).to.equal(40300));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d8ecf552-0129-4b80-b800-4d73ee7f258b",
+          "name": "63 · 所属主办方回复",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "feedbacks",
+                "{{fid}}",
+                "reply"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"模拟回复\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "9c6becba-c8f2-4d7c-a3d7-62214ebc7054",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1aa0acb1-f2b0-46e2-bcca-259f8d1d46ee",
+          "name": "64 · 甲查看反馈与回复",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "feedbacks",
+                "{{fid}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{a}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "aace56fb-2acc-4b67-b317-519bc60cfb04",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('甲查看反馈与回复', () => {",
+                  "  pm.expect(d.replyContent).to.equal(\"模拟回复\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "af3265b2-8b54-4216-b78c-e80d2e45eef4",
+          "name": "65 · 按回复状态筛选",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "feedbacks"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "key": "hasReply",
+                  "value": "true"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "bfc8921d-f945-433a-92dd-f45561f9c3bb",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('按回复状态筛选', () => {",
+                  "  pm.expect(d.summary.repliedCount).to.equal(1);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "a0a150ad-dc4e-4ac1-8b03-ad9e06640689",
+          "name": "66 · 核对到场率和反馈率",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "statistics",
+                "lectures",
+                "{{lid}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "08beca4d-d4e7-41e0-9b50-aa89a9584fab",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('核对到场率和反馈率', () => {",
+                  "  pm.expect(d.attendanceRate).to.equal(50);",
+                  "  pm.expect(d.feedbackRate).to.equal(100);",
+                  "  pm.expect(d.absentCount).to.equal(1);",
+                  "  pm.expect(d.avgRating).to.equal(5);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "a0e04a50-2ec2-44b7-a1eb-93a7deb23730",
+          "name": "67 · 主办方统计分页",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "statistics",
+                "my-lectures"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "FEEDBACK_OPEN"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "2332ff53-a692-4bf0-b21d-b1ca2318ffe6",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "cdcbae22-c56f-46e7-9838-7c8a71ddf052",
+          "name": "68 · 全平台汇总",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "statistics",
+                "overview"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "36281821-a085-4d26-83a3-fea2e4df26fa",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "99f947c0-6f64-4868-95b7-7487f07c85bf",
+          "name": "69 · 管理员每日趋势",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "statistics",
+                "trend"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "key": "startDate",
+                  "value": "{{beginDay}}"
+                },
+                {
+                  "key": "endDate",
+                  "value": "{{lastDay}}"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "c6bcdb6c-e2fd-43b7-9626-716650abdee9",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('管理员每日趋势', () => {",
+                  "  pm.expect(d.reduce((sum,x) => sum+x.checkinCount,0)).to.be.at.least(1);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "87dd087b-ab9e-47b1-8521-58085a6200ec",
+          "name": "70 · 关闭讲座",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "transitions"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"CLOSE\",\n  \"version\": {{version}},\n  \"remark\": \"模拟操作 关闭讲座\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "2a45b414-0f23-426d-9e74-b7926499f1db",
+                "type": "text/javascript",
+                "exec": [
+                  "const delay = Math.max(0, Number(pm.variables.get('closeMs'))+450-Date.now());",
+                  "setTimeout(() => {}, delay);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "085ea538-c157-46e3-ad8f-2714bc8ecfc7",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('关闭讲座', () => {",
+                  "  pm.expect(d.status).to.equal(\"CLOSED\");",
+                  "  pm.variables.set('version', d.version);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "a4e66d88-1761-4931-afa1-cf52c1cf9d1f",
+          "name": "71 · 核对六次讲座状态和五次甲的变更",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "lectures",
+                "{{lid}}",
+                "status-logs"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{owner}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "da3be72d-8a19-4741-9d68-02f4ee3f8f67",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const result = pm.response.json();",
+                  "pm.test('业务码 0', () => pm.expect(result.code).to.equal(0));",
+                  "const d = result.data;",
+                  "pm.test('核对六次讲座状态和五次甲的变更', () => {",
+                  "  pm.expect(d.filter(x => x.businessType === 'LECTURE').length).to.equal(6);",
+                  "  pm.expect(d.filter(x => x.registrationId === pm.variables.get('rid')).length).to.equal(5);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": []
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "type": "any",
+      "value": "http://127.0.0.1:8080",
+      "key": "baseUrl"
+    },
+    {
+      "type": "any",
+      "value": "T29Demo!2026",
+      "key": "demoPassword"
+    }
+  ],
+  "info": {
+    "_postman_id": "ce6ea305-c125-475b-a142-5556383f02f8",
+    "name": "知会 T29 · JavaWeb 后端全流程",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": {
+      "content": "仅在已导入教学数据的独立测试库按顺序运行。约 60 秒，按北京时间等待四个阶段，不改变服务器时钟。创建唯一用户、场地和讲座，保留业务留痕。令牌、编号和时间只存于当次运行变量。",
+      "type": "text/plain"
+    }
+  }
+}

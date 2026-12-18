@@ -2,6 +2,7 @@
 import { ref, watch } from "vue";
 import { useWorkspace } from "../state/workspace.js";
 import LecturePoster from "../LecturePoster.vue";
+import { vLectureEntrance } from "../motion/lectureMotion.js";
 import {
   CalendarDays,
   MapPin,
@@ -104,7 +105,11 @@ async function copyLectureLink() {
       {{ copyMessage }}
     </p>
 
-    <header class="detail-editorial-hero">
+    <header
+      :key="selected.id"
+      v-lecture-entrance="'.detail-title-column > *'"
+      class="detail-editorial-hero"
+    >
       <div class="detail-title-column">
         <h1>{{ selected.title }}</h1>
         <div class="detail-labels">
@@ -278,7 +283,6 @@ async function copyLectureLink() {
             暂无流转记录。讲座状态发生变化后，操作记录会显示在这里。
           </p>
         </section>
-
       </div>
 
       <aside
@@ -344,15 +348,23 @@ async function copyLectureLink() {
     </div>
 
     <section
-      v-for="panel in allowedPanels.filter((item) => !item.statuses || item.statuses.includes(selected.status))"
+      v-for="panel in allowedPanels.filter(
+        (item) => !item.statuses || item.statuses.includes(selected.status),
+      )"
       :key="panel.key"
       class="panel detail-extension"
+      :data-panel="panel.key"
+      v-lecture-entrance
     >
       <component
         :is="panel.component"
         :lecture="selected"
         :user="user"
-        @changed="openLecture(selected)"
+        v-on="
+          panel.refreshLectureOnChange
+            ? { changed: () => openLecture(selected) }
+            : {}
+        "
       />
     </section>
   </article>

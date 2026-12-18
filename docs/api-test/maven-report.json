@@ -1,0 +1,416 @@
+{
+  "command": "mvn -o -B -ntp clean package",
+  "java": "21.0.8",
+  "mysql": "8.0.45",
+  "sha256": "698617e344eb09bee39bd50b6e68cbd71ac94653351f753e55c3f6f543fedefe",
+  "suites": [
+    {
+      "name": "com.t29.feedback.FeedbackStatisticsIntegrationTest",
+      "seconds": 6.141,
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "trendSeparatesRegistrationCheckinAndLectureDaysAndGroupsMondayWeeks",
+          "result": "passed"
+        },
+        {
+          "name": "onlyEligibleStudentWritesOnceAndOnlyOwnerOrAdminCanManage",
+          "result": "passed"
+        },
+        {
+          "name": "singleLectureCountsAbsencesAndCutoffCancellationsAndKeepsZeroDenominatorsNull",
+          "result": "passed"
+        },
+        {
+          "name": "feedbackRequiresOpenWindowMatchingRegistrationAndRealCheckin",
+          "result": "passed"
+        },
+        {
+          "name": "managerViewsRespectRoleAndLectureOwnership",
+          "result": "passed"
+        },
+        {
+          "name": "registeredStudentsAreNotAbsentWhileRegistrationIsOpen",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "name": "com.t29.JwtServiceTest",
+      "seconds": 0.012,
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "foreignSignatureIsRejected",
+          "result": "passed"
+        },
+        {
+          "name": "exampleSecretsAndInvalidLifetimesCannotIssueTokens",
+          "result": "passed"
+        },
+        {
+          "name": "expiredTokenIsRejected",
+          "result": "passed"
+        },
+        {
+          "name": "issuedTokenContainsIdAndCredentialVersion",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "name": "com.t29.LecturePolicyTest",
+      "seconds": 0.07,
+      "tests": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[1]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[2]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[3]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[4]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[5]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[6]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[7]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[8]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[9]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[10]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[11]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[12]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[13]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[14]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[15]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[16]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[17]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[18]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[19]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[20]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[21]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[22]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[23]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[24]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[25]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[26]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[27]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[28]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[29]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[30]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[31]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[32]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[33]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[34]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[35]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[36]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[37]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[38]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[39]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[40]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[41]",
+          "result": "passed"
+        },
+        {
+          "name": "permitsOnlyDocumentedTransitions(String, String)[42]",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "name": "com.t29.MySqlIntegrationTest",
+      "seconds": 7.014,
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "personalOverviewUsesAllRecordsAndReturnsTheNextUpcomingLecture",
+          "result": "passed"
+        },
+        {
+          "name": "organizerCanTraceStatusLogToTheActualRegistration",
+          "result": "passed"
+        },
+        {
+          "name": "apiCatalogDescribesAllModulesAndDocumentsFeedback",
+          "result": "passed"
+        },
+        {
+          "name": "reRegistrationUsesLatestEffectiveDateButRetainsOriginalTrace",
+          "result": "passed"
+        },
+        {
+          "name": "rejectsUnknownFiltersInsteadOfReturningMisleadingEmptyStatistics",
+          "result": "passed"
+        },
+        {
+          "name": "studentCannotReadDraftOrStatusLog",
+          "result": "passed"
+        },
+        {
+          "name": "queryValidationRejectsInvalidPageSize",
+          "result": "passed"
+        },
+        {
+          "name": "subsecondLectureScheduleCannotCollapseWhenSavedToMysql",
+          "result": "passed"
+        },
+        {
+          "name": "staleVersionDoesNotDuplicateLog",
+          "result": "passed"
+        },
+        {
+          "name": "unauthenticatedRequestFailsAndHealthIsPublic",
+          "result": "passed"
+        },
+        {
+          "name": "joinAndFilteredPaginationReturnOnlyOwnedRows",
+          "result": "passed"
+        },
+        {
+          "name": "logFailureRollsBackLectureUpdate",
+          "result": "passed"
+        },
+        {
+          "name": "simultaneousCheckinsViaBothEndpointsLeaveOneReceiptAndOneTrace",
+          "result": "passed"
+        },
+        {
+          "name": "illegalJumpIsRefused",
+          "result": "passed"
+        },
+        {
+          "name": "cancelledStudentCanRegisterAgainAndAnotherStudentCannotReadTheirHistory",
+          "result": "passed"
+        },
+        {
+          "name": "parallelPublicationOnlySucceedsOnce",
+          "result": "passed"
+        },
+        {
+          "name": "cancellingLectureAlsoCancelsItsActiveRegistration",
+          "result": "passed"
+        },
+        {
+          "name": "twoStudentsCompetingForLastSeatCannotExceedCapacity",
+          "result": "passed"
+        },
+        {
+          "name": "earlyCheckinIsRefused",
+          "result": "passed"
+        },
+        {
+          "name": "studentCannotCreateLectureOrListUsers",
+          "result": "passed"
+        },
+        {
+          "name": "registrationLogOnlyAppearsAfterCommit(CapturedOutput)",
+          "result": "passed"
+        },
+        {
+          "name": "fractionalCapacityCannotBeSilentlyRoundedDown",
+          "result": "passed"
+        },
+        {
+          "name": "coverDateFilterAndActorIdentityAreReturnedFromDatabase",
+          "result": "passed"
+        },
+        {
+          "name": "differentOrganizersCannotAccessEachOther",
+          "result": "passed"
+        },
+        {
+          "name": "cancellationWritesTrace",
+          "result": "passed"
+        },
+        {
+          "name": "auditClockMatchesLectureClock",
+          "result": "passed"
+        },
+        {
+          "name": "lastFractionOfCheckinWindowMustNotRoundIntoStartTime",
+          "result": "passed"
+        },
+        {
+          "name": "sixStagesWriteSixLogs",
+          "result": "passed"
+        },
+        {
+          "name": "bulkTransitionsPreserveEveryRecordWithoutPerStudentUpdates(String)[1]",
+          "result": "passed"
+        },
+        {
+          "name": "bulkTransitionsPreserveEveryRecordWithoutPerStudentUpdates(String)[2]",
+          "result": "passed"
+        },
+        {
+          "name": "registrationCannotLeakForeignDraftThroughConflictMessage",
+          "result": "passed"
+        },
+        {
+          "name": "registrationCannotSupplyPrivilegedRole",
+          "result": "passed"
+        },
+        {
+          "name": "startFixesCutoffRosterAndRollsBackEveryParticipantIfALogFails",
+          "result": "passed"
+        },
+        {
+          "name": "conflictingVenueCannotBePublished",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "name": "com.t29.SafeLoggingTest",
+      "seconds": 0.006,
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "deniedOperationLogsOnlyStatusAndBusinessCode(CapturedOutput)",
+          "result": "passed"
+        },
+        {
+          "name": "systemErrorsRetainDiagnosticsWithoutPrintingExceptionPayloads(CapturedOutput)",
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tests": 88,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

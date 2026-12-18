@@ -1,3 +1,7 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/noto-sans-sc";
 @import "./styles/foundation.css";
 @import "./styles/login.css";
 @import "./styles/workspace.css";
@@ -7,3 +11,8 @@
 
 @import "./styles/editorial-v6.css";
 @import "./styles/detail-v6.css";
+@import "./styles/programme.css";
+@import "./styles/neo.css";
+@import "./styles/neo-student.css";
+
+@import "./styles/campus.css";

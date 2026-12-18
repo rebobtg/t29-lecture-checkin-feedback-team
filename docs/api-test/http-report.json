@@ -1,0 +1,818 @@
+{
+  "timestamp": "2026-12-17T20:56:25.343201+08:00",
+  "baseUrl": "http://127.0.0.1:18947",
+  "total": 90,
+  "passed": 90,
+  "cases": [
+    {
+      "name": "匿名健康检查",
+      "method": "GET",
+      "path": "/api/health",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "未登录拒绝",
+      "method": "GET",
+      "path": "/api/lectures",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "businessCode": 40100,
+      "passed": true
+    },
+    {
+      "name": "错误密码拒绝",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "businessCode": 40100,
+      "passed": true
+    },
+    {
+      "name": "登录 admin_demo",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "登录 organizer_demo",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "登录 organizer_b",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "登录 student_01",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "学生不能列出用户",
+      "method": "GET",
+      "path": "/api/users",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "businessCode": 40300,
+      "passed": true
+    },
+    {
+      "name": "主办方不能维护场地",
+      "method": "POST",
+      "path": "/api/venues",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "businessCode": 40300,
+      "passed": true
+    },
+    {
+      "name": "联合查询与条件分页",
+      "method": "GET",
+      "path": "/api/lectures?status=REG_OPEN&size=1",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "分页边界",
+      "method": "GET",
+      "path": "/api/lectures?size=101",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "businessCode": 40000,
+      "passed": true
+    },
+    {
+      "name": "未知状态校验",
+      "method": "GET",
+      "path": "/api/lectures?status=UNKNOWN",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "businessCode": 40000,
+      "passed": true
+    },
+    {
+      "name": "用户响应无密码散列",
+      "method": "GET",
+      "path": "/api/users",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "统计分组",
+      "method": "GET",
+      "path": "/api/lectures/overview",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "注册默认学生",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "重复注册",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "businessCode": 40900,
+      "passed": true
+    },
+    {
+      "name": "拒绝注册提权字段",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "businessCode": 40000,
+      "passed": true
+    },
+    {
+      "name": "多字节密码超BCrypt上限",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "businessCode": 40000,
+      "passed": true
+    },
+    {
+      "name": "登录 qa_7503c6d6",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "管理员禁用账号",
+      "method": "PATCH",
+      "path": "/api/users/16",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "禁用后旧Token失效",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "businessCode": 40100,
+      "passed": true
+    },
+    {
+      "name": "禁用账号不能登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "businessCode": 40300,
+      "passed": true
+    },
+    {
+      "name": "恢复模拟账号",
+      "method": "PATCH",
+      "path": "/api/users/16",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "登录 qa_7503c6d6",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "修改模拟密码",
+      "method": "PUT",
+      "path": "/api/auth/password",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "改密后旧Token失效",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "businessCode": 40100,
+      "passed": true
+    },
+    {
+      "name": "登录 qa_7503c6d6",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "学生不能读取草稿",
+      "method": "GET",
+      "path": "/api/lectures/3",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "businessCode": 40400,
+      "passed": true
+    },
+    {
+      "name": "新增模拟场地",
+      "method": "POST",
+      "path": "/api/venues",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "学生创建讲座被拒绝",
+      "method": "POST",
+      "path": "/api/lectures",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "businessCode": 40300,
+      "passed": true
+    },
+    {
+      "name": "超出场地容量",
+      "method": "POST",
+      "path": "/api/lectures",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "businessCode": 40000,
+      "passed": true
+    },
+    {
+      "name": "错误时间顺序",
+      "method": "POST",
+      "path": "/api/lectures",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "businessCode": 40000,
+      "passed": true
+    },
+    {
+      "name": "创建草稿",
+      "method": "POST",
+      "path": "/api/lectures",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "其他主办方越权",
+      "method": "GET",
+      "path": "/api/lectures/51",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "businessCode": 40300,
+      "passed": true
+    },
+    {
+      "name": "不允许跳过状态",
+      "method": "POST",
+      "path": "/api/lectures/51/transitions",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "businessCode": 40900,
+      "passed": true
+    },
+    {
+      "name": "保存草稿",
+      "method": "PUT",
+      "path": "/api/lectures/51",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "发布讲座",
+      "method": "POST",
+      "path": "/api/lectures/51/transitions",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "旧版本重复发布",
+      "method": "POST",
+      "path": "/api/lectures/51/transitions",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "businessCode": 40900,
+      "passed": true
+    },
+    {
+      "name": "学生能查看已发布讲座",
+      "method": "GET",
+      "path": "/api/lectures/51",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "学生不能读取内部日志",
+      "method": "GET",
+      "path": "/api/lectures/51/status-logs",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "businessCode": 40300,
+      "passed": true
+    },
+    {
+      "name": "提前开放签到拒绝",
+      "method": "POST",
+      "path": "/api/lectures/51/transitions",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "businessCode": 40900,
+      "passed": true
+    },
+    {
+      "name": "占用场地不能缩容",
+      "method": "PUT",
+      "path": "/api/venues/11",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "businessCode": 40900,
+      "passed": true
+    },
+    {
+      "name": "取消讲座",
+      "method": "POST",
+      "path": "/api/lectures/51/transitions",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "取消后学生不可见",
+      "method": "GET",
+      "path": "/api/lectures/51",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "businessCode": 40400,
+      "passed": true
+    },
+    {
+      "name": "状态日志完整",
+      "method": "GET",
+      "path": "/api/lectures/51/status-logs",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "未知资源404",
+      "method": "GET",
+      "path": "/api/no-such-resource",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "businessCode": 40400,
+      "passed": true
+    },
+    {
+      "name": "伪造Token拒绝",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "businessCode": 40100,
+      "passed": true
+    },
+    {
+      "name": "登录 student_02",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "查看个人信息",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "场地列表",
+      "method": "GET",
+      "path": "/api/venues",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "新建两人讲座",
+      "method": "POST",
+      "path": "/api/lectures",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "流转到REG_OPEN",
+      "method": "POST",
+      "path": "/api/lectures/52/transitions",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "本人报名",
+      "method": "POST",
+      "path": "/api/lectures/52/registrations",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "重复报名",
+      "method": "POST",
+      "path": "/api/lectures/52/registrations",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "businessCode": 40900,
+      "passed": true
+    },
+    {
+      "name": "他人不可查报名",
+      "method": "GET",
+      "path": "/api/registrations/65",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "businessCode": 40300,
+      "passed": true
+    },
+    {
+      "name": "他人不可取消报名",
+      "method": "POST",
+      "path": "/api/registrations/65/cancellations",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "businessCode": 40300,
+      "passed": true
+    },
+    {
+      "name": "本人取消",
+      "method": "POST",
+      "path": "/api/registrations/my/65/cancel",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "重新报名复用编号",
+      "method": "POST",
+      "path": "/api/lectures/52/registrations",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "第二位学生报名",
+      "method": "POST",
+      "path": "/api/lectures/52/registrations",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "第三位学生满员拒绝",
+      "method": "POST",
+      "path": "/api/lectures/52/registrations",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "businessCode": 40900,
+      "passed": true
+    },
+    {
+      "name": "个人报名分页",
+      "method": "GET",
+      "path": "/api/me/registrations?lectureId=52",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "个人报名概览",
+      "method": "GET",
+      "path": "/api/me/registrations/overview",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "他人不可查名单",
+      "method": "GET",
+      "path": "/api/lectures/52/registrations",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "businessCode": 40300,
+      "passed": true
+    },
+    {
+      "name": "本人讲座名单",
+      "method": "GET",
+      "path": "/api/lectures/52/registrations",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "提前签到",
+      "method": "POST",
+      "path": "/api/lectures/52/checkins",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "businessCode": 40900,
+      "passed": true
+    },
+    {
+      "name": "流转到CHECKIN_OPEN",
+      "method": "POST",
+      "path": "/api/lectures/52/transitions",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "凭报名编号签到",
+      "method": "POST",
+      "path": "/api/registrations/65/checkins",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "换入口重复签到",
+      "method": "POST",
+      "path": "/api/lectures/52/checkins",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "businessCode": 40900,
+      "passed": true
+    },
+    {
+      "name": "流转到IN_PROGRESS",
+      "method": "POST",
+      "path": "/api/lectures/52/transitions",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "本人到场状态",
+      "method": "GET",
+      "path": "/api/registrations/65",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "五条参与记录",
+      "method": "GET",
+      "path": "/api/registrations/65/process-records",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "核对名单 checkins",
+      "method": "GET",
+      "path": "/api/lectures/52/checkins",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "核对名单 absences",
+      "method": "GET",
+      "path": "/api/lectures/52/absences",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "流转到FEEDBACK_OPEN",
+      "method": "POST",
+      "path": "/api/lectures/52/transitions",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "可提交评价",
+      "method": "GET",
+      "path": "/api/feedbacks/pending",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "缺席不能评价",
+      "method": "POST",
+      "path": "/api/feedbacks",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "businessCode": 40300,
+      "passed": true
+    },
+    {
+      "name": "到场后评价",
+      "method": "POST",
+      "path": "/api/feedbacks",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "拒绝重复评价",
+      "method": "POST",
+      "path": "/api/feedbacks",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "businessCode": 40900,
+      "passed": true
+    },
+    {
+      "name": "他人不可查看评价",
+      "method": "GET",
+      "path": "/api/feedbacks/13",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "businessCode": 40300,
+      "passed": true
+    },
+    {
+      "name": "主办方回复",
+      "method": "POST",
+      "path": "/api/feedbacks/13/reply",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "本人读取回复",
+      "method": "GET",
+      "path": "/api/feedbacks/13",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "我的反馈",
+      "method": "GET",
+      "path": "/api/feedbacks/my",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "讲座反馈汇总",
+      "method": "GET",
+      "path": "/api/lectures/52/feedbacks",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "可管理讲座",
+      "method": "GET",
+      "path": "/api/lectures/manageable",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "到场率和反馈率",
+      "method": "GET",
+      "path": "/api/statistics/lectures/52",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "主办方场次统计",
+      "method": "GET",
+      "path": "/api/statistics/my-lectures",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "全平台统计",
+      "method": "GET",
+      "path": "/api/statistics/overview",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "管理员每日趋势",
+      "method": "GET",
+      "path": "/api/statistics/trend?startDate=2026-12-17&endDate=2026-12-17",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "流转到CLOSED",
+      "method": "POST",
+      "path": "/api/lectures/52/transitions",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    },
+    {
+      "name": "关闭后核对日志",
+      "method": "GET",
+      "path": "/api/lectures/52/status-logs",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "businessCode": 0,
+      "passed": true
+    }
+  ]
+}

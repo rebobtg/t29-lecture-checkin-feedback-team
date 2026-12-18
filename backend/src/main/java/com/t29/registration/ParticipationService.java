@@ -28,7 +28,10 @@ public class ParticipationService {
   @Transactional
   public RegistrationView register(long lectureId) {
     long studentId = student();
-    Lecture lecture = lectureService.lockForRegistration(lectureId);
+    Lecture lecture = lectureService.lockVisible(lectureId);
+    var now = LocalDateTime.now(clock).withNano(0);
+    if (!"REG_OPEN".equals(lecture.getStatus()) || !now.isBefore(lecture.getRegistrationDeadline()))
+      throw new BusinessException(409, "当前不在报名时段");
     Registration row = registrations.lockStudent(lectureId, studentId);
     if (row != null && !"CANCELLED".equals(row.getStatus())) {
       throw new BusinessException(409, "您已报名，请刷新后查看");
@@ -43,15 +46,17 @@ public class ParticipationService {
       row.setStatus("REGISTERED");
       row.setEligibleAtCutoff(0);
       row.setVersion(0);
-      row.setCreatedAt(LocalDateTime.now(clock));
+      row.setCreatedAt(now);
       try {
         registrations.insert(row);
       } catch (DuplicateKeyException ex) {
         throw new BusinessException(409, "您已报名，请刷新后查看");
       }
-      changes.trace(row, null, "REGISTER", "学生报名");
+      changes.trace(row, null, "REGISTER", "学生报名", now);
     } else {
-      changes.change(row, "REGISTERED", 0, "RE_REGISTER", "学生重新报名");
+      // 保留原报名编号，报名名单和每日趋势采用本次占用名额的时间。首次报名仍可在历史中查到。
+      row.setCreatedAt(now);
+      changes.change(row, "REGISTERED", 0, "RE_REGISTER", "学生重新报名", now);
     }
     return registrations.detail(row.getId());
   }
@@ -61,19 +66,19 @@ public class ParticipationService {
     student();
     Lecture lecture = lockLecture(id);
     Registration row = lockOwn(id);
+    var now = LocalDateTime.now(clock).withNano(0);
     if (!"REGISTERED".equals(row.getStatus()) || !"REG_OPEN".equals(lecture.getStatus())
-        || !LocalDateTime.now(clock).isBefore(lecture.getRegistrationDeadline())) {
+        || !now.isBefore(lecture.getRegistrationDeadline())) {
       throw new BusinessException(409, "只可在报名截止前取消尚未签到的报名");
     }
-    changes.change(row, "CANCELLED", 0, "CANCEL", "学生主动取消报名");
+    changes.change(row, "CANCELLED", 0, "CANCEL", "学生主动取消报名", now);
     return registrations.detail(id);
   }
 
   @Transactional
   public RegistrationView checkinForLecture(long lectureId) {
     long studentId = student();
-    Lecture lecture = lectures.lock(lectureId);
-    if (lecture == null) throw new BusinessException(404, "讲座不存在");
+    Lecture lecture = lectureService.lockVisible(lectureId);
     Registration row = registrations.lockStudent(lectureId, studentId);
     if (row == null) throw new BusinessException(403, "须先报名才可签到");
     return checkin(lecture, row);
@@ -86,7 +91,7 @@ public class ParticipationService {
   }
 
   private RegistrationView checkin(Lecture lecture, Registration row) {
-    LocalDateTime now = LocalDateTime.now(clock);
+    LocalDateTime now = LocalDateTime.now(clock).withNano(0);
     if (!"CHECKIN_OPEN".equals(lecture.getStatus()) || now.isBefore(lecture.getCheckinOpenAt())
         || !now.isBefore(lecture.getStartAt())) {
       throw new BusinessException(409, "当前不在签到时段");
@@ -97,7 +102,7 @@ public class ParticipationService {
     } catch (DuplicateKeyException ex) {
       throw new BusinessException(409, "您已签到");
     }
-    changes.change(row, "CHECKED_IN", 1, "CHECK_IN", "学生签到");
+    changes.change(row, "CHECKED_IN", 1, "CHECK_IN", "学生签到", now);
     return registrations.detail(row.getId());
   }
 
@@ -145,7 +150,7 @@ public class ParticipationService {
   public ParticipationOverview overview() {
     long studentId = student();
     ParticipationOverview overview = registrations.mineStats(studentId);
-    overview.setNext(registrations.nextUpcoming(studentId, LocalDateTime.now(clock)));
+    overview.setNext(registrations.nextUpcoming(studentId, LocalDateTime.now(clock).withNano(0)));
     return overview;
   }
 

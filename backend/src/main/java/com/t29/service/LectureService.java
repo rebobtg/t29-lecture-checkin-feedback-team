@@ -79,7 +79,7 @@ public class LectureService {
     l.setCreatedAt(LocalDateTime.now(clock).withNano(0));
     lectures.insert(l);
     OperationLog.committed("创建草稿 lectureId={} actorId={}", l.getId(), CurrentUser.id());
-    logs.append(l.getId(), null, "LECTURE", null, "DRAFT", "创建讲座草稿");
+    logs.append(l.getId(), null, "LECTURE", null, "DRAFT", "创建讲座草稿", l.getCreatedAt());
     return lectures.detail(l.getId());
   }
 
@@ -124,7 +124,7 @@ public class LectureService {
       case "START" -> {
         if (now.isBefore(l.getStartAt()) || !now.isBefore(l.getEndAt()))
           throw new BusinessException(409, "请在预定授课时段开始讲座");
-        participation.onStart(id);
+        participation.onStart(id, now);
       }
       case "FINISH" -> {
         if (now.isBefore(l.getEndAt())) throw new BusinessException(409, "尚未到预定结束时间");
@@ -132,12 +132,12 @@ public class LectureService {
       case "CLOSE" -> {
         if (now.isBefore(l.getFeedbackDeadline())) throw new BusinessException(409, "反馈期限尚未结束");
       }
-      case "CANCEL" -> participation.onCancel(id);
+      case "CANCEL" -> participation.onCancel(id, now);
     }
     l.setStatus(to);
     l.setVersion(l.getVersion() + 1);
     lectures.updateById(l);
-    logs.append(id, null, "LECTURE", from, to, r.remark());
+    logs.append(id, null, "LECTURE", from, to, r.remark(), now);
     OperationLog.committed("讲座状态变更 lectureId={} actorId={} from={} to={}", id, CurrentUser.id(), from, to);
     return lectures.detail(id);
   }
@@ -148,17 +148,6 @@ public class LectureService {
     Lecture l = lectures.lock(id);
     if (l == null) throw new BusinessException(404, "讲座不可见");
     readable(l);
-    return l;
-  }
-
-  /** 供报名模块调用；必须在外层事务中调用并遵守统一锁顺序。 */
-  @Transactional(propagation = org.springframework.transaction.annotation.Propagation.MANDATORY)
-  public Lecture lockForRegistration(long id) {
-    Lecture l = lectures.lock(id);
-    if (l == null) throw new BusinessException(404, "讲座不存在");
-    if (!"REG_OPEN".equals(l.getStatus())
-        || !LocalDateTime.now(clock).isBefore(l.getRegistrationDeadline()))
-      throw new BusinessException(409, "当前不在报名时段");
     return l;
   }
 

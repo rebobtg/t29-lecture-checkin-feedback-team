@@ -46,8 +46,8 @@ const {
   <LoginPage v-else-if="!user" />
   <div
     v-else
-    class="app-shell"
-    :class="{ 'student-shell': !manager }"
+    class="app-shell neo-workspace"
+    :class="{ 'neo-board': $route.name === 'lectures' }"
     :inert="!!modal || discardPrompt"
   >
     <div v-if="mobile" class="mobile-backdrop" @click="mobile = false"></div>
@@ -66,7 +66,10 @@ const {
         <X :size="20" />
       </button>
       <div class="brand">
-        <strong>知会<span>LECTURE SPACE</span></strong>
+        <span class="neo-mark">
+          <Mic2 :size="21" aria-hidden="true" />
+        </span>
+        <strong>知会<span>校园讲座</span></strong>
       </div>
       <div class="space-label">{{ roles[user.role] }}工作区</div>
       <nav aria-label="主导航">
@@ -129,9 +132,7 @@ const {
             @click="mobile = true"
           >
             <Menu /></button
-          ><span>工作空间</span><ChevronRight :size="14" /><b>{{
-            pageTitle
-          }}</b>
+          ><span>知会</span><ChevronRight :size="14" /><b>{{ pageTitle }}</b>
         </div>
         <div class="top-actions">
           <span class="demo-label">教学演示环境</span
@@ -155,7 +156,7 @@ const {
         <RouterView />
 
         <footer class="workspace-footer">
-          <span>知会 · 让知识有回响</span><span>所有内容均为教学模拟数据</span>
+          <span>知会 · 讲座签到与反馈平台</span><span>教学模拟数据</span>
         </footer>
       </main>
     </div>

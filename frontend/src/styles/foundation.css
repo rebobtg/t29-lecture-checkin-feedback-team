@@ -104,7 +104,7 @@ button svg {
 .primary {
   background: var(--primary);
   color: #fff;
-  box-shadow: 0 2px 3px #702d1410;
+  box-shadow: 4px 4px 0 #000;
 }
 .primary:hover:not(:disabled) {
   background: #96331d;

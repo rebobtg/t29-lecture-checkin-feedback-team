@@ -10,7 +10,7 @@ const model = defineModel({ default: "auto" });
 <template>
   <fieldset class="cover-picker">
     <legend>讲座封面</legend>
-    <p>自动匹配会按标题和分类选择真实摄影或原创校园插画；手动选择则固定使用该图。</p>
+    <p>自动匹配会按标题和分类选择照片。手动选择会固定使用所选封面。</p>
     <div class="cover-options">
       <label class="cover-option"
         ><input

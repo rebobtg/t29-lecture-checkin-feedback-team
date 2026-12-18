@@ -52,7 +52,7 @@ watch([administrator, requestedDates, page, refresh], async (_, __, onCleanup) =
 
 <template>
   <div class="feedback-module">
-    <header class="feedback-heading">
+    <header class="feedback-heading neo-heading">
       <div>
         <h1>{{ administrator ? "平台统计" : "讲座统计" }}</h1>
         <p>{{ administrator ? "查看全平台应到、签到与反馈数据。" : "查看本人讲座的到场情况与反馈。" }}</p>

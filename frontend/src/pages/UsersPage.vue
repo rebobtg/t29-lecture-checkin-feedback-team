@@ -22,7 +22,7 @@ const {
 </script>
 
 <template>
-  <div class="page-heading">
+  <div class="page-heading neo-heading">
     <div>
       <h1>用户与权限</h1>
       <p>管理模拟账号的角色与访问权限。</p>
@@ -47,34 +47,34 @@ const {
       description="可调整搜索内容，或重新查询。"
     />
     <div v-else class="table-scroll">
-      <table>
+      <table class="record-table">
         <thead>
           <tr>
-            <th>用户</th>
-            <th>用户名</th>
-            <th>角色</th>
-            <th>账号状态</th>
-            <th>操作</th>
+            <th scope="col">用户</th>
+            <th scope="col">用户名</th>
+            <th scope="col">角色</th>
+            <th scope="col">账号状态</th>
+            <th scope="col">操作</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="u in users">
-            <td>
+            <td data-label="用户">
               <div class="table-title">
                 <span class="avatar small">{{ u.displayName.slice(-2) }}</span
                 >{{ u.displayName }}
               </div>
             </td>
-            <td>{{ u.username }}</td>
-            <td>{{ roles[u.role] }}</td>
-            <td>
+            <td data-label="用户名">{{ u.username }}</td>
+            <td data-label="角色">{{ roles[u.role] }}</td>
+            <td data-label="账号状态">
               <span
                 class="badge"
                 :class="u.enabled ? 'REG_OPEN' : 'CANCELLED'"
                 >{{ u.enabled ? "正常" : "已停用" }}</span
               >
             </td>
-            <td>
+            <td data-label="操作">
               <span v-if="u.id === user.id" class="muted">当前账号</span
               ><button v-else class="text-button" @click="editUser(u)">
                 管理权限

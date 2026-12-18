@@ -22,7 +22,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #0b0d0c66, #0e0d0a08 45%, #100b08a6);
+  background: none;
 }
 .login-story > * {
   position: relative;
@@ -36,7 +36,7 @@
   font-size: clamp(40px, 4.7vw, 70px);
   font-weight: 500;
   line-height: 1.35;
-  text-shadow: 0 2px 24px #0004;
+  text-shadow: none;
   margin-top: 0;
   letter-spacing: -0.03em;
 }

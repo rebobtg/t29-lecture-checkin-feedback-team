@@ -65,10 +65,6 @@
   color: #626b59;
   font-size: var(--font-secondary);
 }
-.feature-meta .badge {
-  background: transparent;
-  padding: 0;
-}
 .feature-schedule {
   margin-top: 12px;
   color: #5a6452;

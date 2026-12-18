@@ -8,7 +8,12 @@ export const extensionNavigation = [
   ...feedbackNavigation,
 ];
 export const extensionLecturePanels = [
-  { key: "student-participation", roles: ["STUDENT"], component: StudentParticipation },
+  {
+    key: "student-participation",
+    roles: ["STUDENT"],
+    component: StudentParticipation,
+    refreshLectureOnChange: true,
+  },
   { key: "participation-roster", roles: ["ORGANIZER", "ADMIN"], component: ParticipationRoster },
   ...feedbackLecturePanels,
 ];
