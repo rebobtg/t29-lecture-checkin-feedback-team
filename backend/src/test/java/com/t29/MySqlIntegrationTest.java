@@ -278,6 +278,36 @@ class MySqlIntegrationTest {
   }
 
   @Test
+  void rejectsUnknownFiltersInsteadOfReturningMisleadingEmptyStatistics() throws Exception {
+    String auth = token("organizer_demo");
+    for (String path : List.of("/api/statistics/my-lectures?status=FAKE",
+        "/api/lectures?category=FAKE", "/api/lectures?page=9223372036854775807")) {
+      mvc.perform(get(path).header("Authorization", auth))
+          .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value(40000));
+    }
+  }
+
+  @Test
+  void apiCatalogDescribesAllModulesAndDocumentsFeedback() throws Exception {
+    var response = mvc.perform(get("/v3/api-docs")).andExpect(status().isOk())
+        .andReturn().getResponse();
+    var spec = json.readTree(response.getContentAsByteArray());
+    assertTrue(spec.at("/info/title").asText().contains("讲座签到与反馈"));
+    int operations = 0;
+    var paths = spec.path("paths").fields();
+    while (paths.hasNext()) {
+      var entry = paths.next();
+      if (!entry.getKey().startsWith("/api/")) continue;
+      for (var operation : entry.getValue()) {
+        assertFalse(operation.path("summary").asText().isBlank(), entry.getKey());
+        operations++;
+      }
+    }
+    assertTrue(operations >= 39);
+    assertFalse(spec.at("/paths/~1api~1feedbacks/post/summary").asText().isBlank());
+  }
+
+  @Test
   void sixStagesWriteSixLogs() {
     var v = move(draft(), "PUBLISH");
     now("2035-01-01T10:10:00");
